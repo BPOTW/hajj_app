@@ -1,0 +1,63 @@
+{
+  "appTitle": "হজ ট্রেন নেভিগেটর",
+  "searchHint": "ট্রেন রুট বা সাইট খুঁজুন...",
+  "tapToSpeak": "কথা বলতে ট্যাপ করুন",
+  "currentTime": "বর্তমান সময়",
+  "currentPrayer": "এখন: {name}",
+  "@currentPrayer": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "prayerTimes": "নামাজের সময়",
+  "nextPrayer": "পরবর্তী: {name}",
+  "@nextPrayer": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "remainingTime": "অবশিষ্ট সময়",
+  "remainingTimeLeft": "{time} বাকি",
+  "@remainingTimeLeft": {
+    "placeholders": {
+      "time": {
+        "type": "String"
+      }
+    }
+  },
+  "keySites": "মাশায়ের স্টেশন",
+  "liveLocation": "লাইভ অবস্থান",
+  "currentPosition": "বর্তমান অবস্থান",
+  "nearestBoarding": "নিকটতম বোর্ডিং পয়েন্ট",
+  "destinationDistance": "গন্তব্যের দূরত্ব",
+  "upcomingBuses": "আসন্ন ট্রেন",
+  "walkAway": "{distance} হাঁটার পথ",
+  "@walkAway": {
+    "placeholders": {
+      "distance": {
+        "type": "String"
+      }
+    }
+  },
+  "arrival": "{time} এ পৌঁছাবে",
+  "@arrival": {
+    "placeholders": {
+      "time": {
+        "type": "String"
+      }
+    }
+  },
+  "arafat1": "আরাফাত স্টেশন ১",
+  "arafat2": "আরাফাত স্টেশন ২",
+  "arafat3": "আরাফাত স্টেশন ৩",
+  "muzdalifah1": "মুজদালিফা স্টেশন ১",
+  "muzdalifah2": "মুজদালিফা স্টেশন ২",
+  "muzdalifah3": "মুজদালিফা স্টেশন ৩",
+  "mina1": "মিনা স্টেশন ১",
+  "mina2": "মিনা স্টেশন ২",
+  "jamarat": "জামারাত স্টেশন"
+}

@@ -1,0 +1,63 @@
+{
+  "appTitle": "Hajj Train Navigator",
+  "searchHint": "Search for train routes or sites...",
+  "tapToSpeak": "Tap to Speak",
+  "currentTime": "Current Time",
+  "currentPrayer": "Now: {name}",
+  "@currentPrayer": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "prayerTimes": "Prayer Times",
+  "nextPrayer": "Next: {name}",
+  "@nextPrayer": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "remainingTime": "Remaining Time",
+  "remainingTimeLeft": "{time} remaining",
+  "@remainingTimeLeft": {
+    "placeholders": {
+      "time": {
+        "type": "String"
+      }
+    }
+  },
+  "keySites": "Mashair Stations",
+  "liveLocation": "Live Location",
+  "currentPosition": "Current Position",
+  "nearestBoarding": "Nearest Boarding Point",
+  "destinationDistance": "Distance to Destination",
+  "upcomingBuses": "Upcoming Trains",
+  "walkAway": "{distance} walk away",
+  "@walkAway": {
+    "placeholders": {
+      "distance": {
+        "type": "String"
+      }
+    }
+  },
+  "arrival": "Arriving at {time}",
+  "@arrival": {
+    "placeholders": {
+      "time": {
+        "type": "String"
+      }
+    }
+  },
+  "arafat1": "Arafat Station 1",
+  "arafat2": "Arafat Station 2",
+  "arafat3": "Arafat Station 3",
+  "muzdalifah1": "Muzdalifah Station 1",
+  "muzdalifah2": "Muzdalifah Station 2",
+  "muzdalifah3": "Muzdalifah Station 3",
+  "mina1": "Mina Station 1",
+  "mina2": "Mina Station 2",
+  "jamarat": "Jamarat Station"
+}

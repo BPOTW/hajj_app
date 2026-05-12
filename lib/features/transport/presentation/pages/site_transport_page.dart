@@ -1,0 +1,551 @@
+import 'dart:async';
+import 'package:flutter/foundation.dart';
+import 'package:flutter/gestures.dart';
+import 'package:flutter/material.dart';
+import 'package:google_maps_flutter/google_maps_flutter.dart';
+import 'package:provider/provider.dart';
+import 'package:hajj_app/core/theme/app_colors.dart';
+import 'package:hajj_app/providers/location_provider.dart';
+import 'package:hajj_app/features/map/data/hajj_sites.dart';
+import 'package:hajj_app/features/transport/data/bus_data.dart';
+import 'package:hajj_app/features/transport/services/directions_service.dart';
+import 'package:hajj_app/l10n/app_localizations.dart';
+
+class SiteTransportPage extends StatefulWidget {
+  final HajjSite site;
+
+  const SiteTransportPage({super.key, required this.site});
+
+  @override
+  State<SiteTransportPage> createState() => _SiteTransportPageState();
+}
+
+class _SiteTransportPageState extends State<SiteTransportPage> {
+  GoogleMapController? _mapController;
+  bool _isLoading = false;
+  Set<Polyline> _polylines = {};
+  Set<Marker> _markers = {};
+  BusRoute? _routeData;
+  BusStop? _nearestStation;
+  List<BusSchedule> _liveBuses = [];
+  Timer? _timer;
+
+  @override
+  void initState() {
+    super.initState();
+    _routeData = kBusRoutes.firstWhere(
+      (r) => r.id == widget.site.busRouteId,
+      orElse: () => kBusRoutes.first,
+    );
+    _cleanupAndRefillBuses();
+    _loadTransportHub();
+    _startTimer();
+  }
+
+  void _cleanupAndRefillBuses() {
+    if (_routeData != null) {
+      _liveBuses = _routeData!.getUpcomingBuses(DateTime.now());
+    }
+  }
+
+  void _startTimer() {
+    _timer = Timer.periodic(const Duration(seconds: 10), (timer) {
+      if (mounted) {
+        setState(() {
+          _cleanupAndRefillBuses();
+        });
+      }
+    });
+  }
+
+  Future<void> _loadTransportHub() async {
+    if (mounted) setState(() => _isLoading = true);
+
+    final locProvider = context.read<LocationProvider>();
+    final userPos = locProvider.currentPosition;
+
+    await _buildBusRouteVisuals();
+
+    // Find Nearest Station and User Route
+    if (userPos != null && _routeData != null) {
+      _nearestStation = _findNearestStation(
+        LatLng(userPos.latitude, userPos.longitude),
+      );
+
+      if (_nearestStation != null) {
+        final result = await DirectionsService.getRoute(
+          origin: LatLng(userPos.latitude, userPos.longitude),
+          destination: _nearestStation!.position,
+          mode: 'walking',
+        );
+
+        if (result != null && mounted) {
+          setState(() {
+            _updatePolylinesAndMarkers(
+              LatLng(userPos.latitude, userPos.longitude),
+              result,
+            );
+          });
+        }
+      }
+    }
+
+    if (mounted) {
+      setState(() => _isLoading = false);
+      _fitAllOnMap();
+    }
+  }
+
+  void _updatePolylinesAndMarkers(LatLng userPos, DirectionsResult route) {
+    // Add user-to-station polyline
+    _polylines.add(
+      Polyline(
+        polylineId: const PolylineId('user_to_station'),
+        points: route.polylinePoints,
+        color: Colors.orange,
+        width: 4,
+        patterns: [PatternItem.dash(10), PatternItem.gap(10)],
+      ),
+    );
+
+    // Add user marker
+    _markers.add(
+      Marker(
+        markerId: const MarkerId('user'),
+        position: userPos,
+        icon: BitmapDescriptor.defaultMarkerWithHue(BitmapDescriptor.hueRed),
+        infoWindow: const InfoWindow(
+          title: 'YOU ARE HERE',
+          snippet: 'Your current location',
+        ),
+      ),
+    );
+  }
+
+  Future<void> _buildBusRouteVisuals() async {
+    if (_routeData == null) return;
+
+    // Fetch the street route for the bus
+    final result = await DirectionsService.getRoute(
+      origin: _routeData!.stops.first.position,
+      destination: _routeData!.stops.last.position,
+      waypoints: _routeData!.stops.length > 2
+          ? _routeData!.stops
+                .sublist(1, _routeData!.stops.length - 1)
+                .map((s) => s.position)
+                .toList()
+          : [],
+      mode: 'driving',
+    );
+
+    if (mounted) {
+      setState(() {
+        // Main Bus Route Polyline (Thick Blue)
+        _polylines.add(
+          Polyline(
+            polylineId: PolylineId(_routeData!.id),
+            points: result?.polylinePoints ?? _routeData!.polylinePoints,
+            color: AppColors.primary,
+            width: 7,
+          ),
+        );
+
+        // Map bus stops to markers with labels
+        _markers.addAll(
+          _routeData!.stops.map((stop) {
+            return Marker(
+              markerId: MarkerId(stop.id),
+              position: stop.position,
+              icon: BitmapDescriptor.defaultMarkerWithHue(
+                stop.isMajorStation
+                    ? BitmapDescriptor.hueAzure
+                    : BitmapDescriptor.hueCyan,
+              ),
+              infoWindow: InfoWindow(
+                title: stop.name,
+                snippet: stop.isMajorStation ? 'MAJOR STATION' : 'BUS STOP',
+              ),
+            );
+          }),
+        );
+      });
+    }
+  }
+
+  BusStop? _findNearestStation(LatLng userPos) {
+    if (_routeData == null) return null;
+
+    BusStop? closest;
+    double minDistance = double.infinity;
+
+    for (final stop in _routeData!.stops) {
+      final dist =
+          context.read<LocationProvider>().distanceTo(
+            stop.position.latitude,
+            stop.position.longitude,
+          ) ??
+          999;
+      if (dist < minDistance) {
+        minDistance = dist;
+        closest = stop;
+      }
+    }
+    return closest;
+  }
+
+  @override
+  void dispose() {
+    _timer?.cancel();
+    _mapController?.dispose();
+    super.dispose();
+  }
+
+  void _fitAllOnMap() {
+    if (_mapController == null || _routeData == null) return;
+
+    final points = <LatLng>[];
+    if (_routeData != null) {
+      points.addAll(_routeData!.stops.map((s) => s.position));
+    }
+    if (context.read<LocationProvider>().currentPosition != null) {
+      final pos = context.read<LocationProvider>().currentPosition!;
+      points.add(LatLng(pos.latitude, pos.longitude));
+    }
+
+    double minLat = points.first.latitude, maxLat = points.first.latitude;
+    double minLng = points.first.longitude, maxLng = points.first.longitude;
+    for (final p in points) {
+      if (p.latitude < minLat) minLat = p.latitude;
+      if (p.latitude > maxLat) maxLat = p.latitude;
+      if (p.longitude < minLng) minLng = p.longitude;
+      if (p.longitude > maxLng) maxLng = p.longitude;
+    }
+
+    _mapController?.animateCamera(
+      CameraUpdate.newLatLngBounds(
+        LatLngBounds(
+          southwest: LatLng(minLat, minLng),
+          northeast: LatLng(maxLat, maxLng),
+        ),
+        60,
+      ),
+    );
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    final site = widget.site;
+    final route = _routeData;
+
+    return Scaffold(
+      body: CustomScrollView(
+        slivers: [
+          SliverAppBar(
+            expandedHeight: 300,
+            pinned: true,
+            backgroundColor: AppColors.primary,
+            flexibleSpace: FlexibleSpaceBar(
+              background: Stack(
+                children: [
+                  GoogleMap(
+                    initialCameraPosition: CameraPosition(
+                      target: site.position,
+                      zoom: 14,
+                    ),
+                    markers: _markers,
+                    polylines: _polylines,
+                    onMapCreated: (c) => _mapController = c,
+                    zoomControlsEnabled: false,
+                    myLocationButtonEnabled: false,
+                    myLocationEnabled: true,
+                    padding: const EdgeInsets.only(top: 30),
+                    gestureRecognizers: {
+                      Factory<OneSequenceGestureRecognizer>(
+                        () => EagerGestureRecognizer(),
+                      ),
+                    },
+                  ),
+                  Positioned(
+                    bottom: 16,
+                    left: 16,
+                    child: FloatingActionButton.small(
+                      heroTag: 'locate_user',
+                      backgroundColor: Colors.white,
+                      onPressed: () {
+                        final pos = context
+                            .read<LocationProvider>()
+                            .currentPosition;
+                        if (pos != null) {
+                          _mapController?.animateCamera(
+                            CameraUpdate.newLatLng(
+                              LatLng(pos.latitude, pos.longitude),
+                            ),
+                          );
+                        }
+                      },
+                      child: const Icon(
+                        Icons.my_location,
+                        color: AppColors.primary,
+                      ),
+                    ),
+                  ),
+                  if (_isLoading)
+                    const Center(child: CircularProgressIndicator()),
+                ],
+              ),
+            ),
+            title: Text(
+              site.name,
+              style: const TextStyle(
+                color: AppColors.textPrimary,
+                fontWeight: FontWeight.bold,
+              ),
+            ),
+            centerTitle: true,
+            iconTheme: const IconThemeData(color: AppColors.textPrimary),
+          ),
+
+          SliverToBoxAdapter(
+            child: Container(
+              padding: const EdgeInsets.all(24),
+              decoration: const BoxDecoration(
+                color: Colors.white,
+                borderRadius: BorderRadius.vertical(top: Radius.circular(32)),
+              ),
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  // Nearest Station Info
+                  Consumer<LocationProvider>(
+                    builder: (context, locProvider, _) {
+                      final userPos = locProvider.currentPosition;
+                      if (userPos == null || _nearestStation == null)
+                        return const SizedBox.shrink();
+
+                      // Recalculate distances dynamically
+                      final distToNearest = locProvider.distanceTo(
+                        _nearestStation!.position.latitude,
+                        _nearestStation!.position.longitude,
+                      );
+                      final distToSelected = locProvider.distanceTo(
+                        widget.site.position.latitude,
+                        widget.site.position.longitude,
+                      );
+
+                      return Column(
+                        crossAxisAlignment: CrossAxisAlignment.start,
+                        children: [
+                          // 1. Distance to Selected Station
+                          Text(
+                            AppLocalizations.of(context)!.destinationDistance,
+                            style: Theme.of(context).textTheme.titleMedium
+                                ?.copyWith(fontWeight: FontWeight.bold),
+                          ),
+                          const SizedBox(height: 12),
+                          Container(
+                            padding: const EdgeInsets.all(16),
+                            decoration: BoxDecoration(
+                              color: AppColors.primary.withValues(alpha: 0.05),
+                              borderRadius: BorderRadius.circular(16),
+                              border: Border.all(
+                                color: AppColors.primary.withValues(alpha: 0.1),
+                              ),
+                            ),
+                            child: Row(
+                              children: [
+                                const Icon(
+                                  Icons.flag_rounded,
+                                  color: AppColors.primary,
+                                ),
+                                const SizedBox(width: 12),
+                                Expanded(
+                                  child: Column(
+                                    crossAxisAlignment:
+                                        CrossAxisAlignment.start,
+                                    children: [
+                                      Text(
+                                        widget.site.name,
+                                        style: const TextStyle(
+                                          fontWeight: FontWeight.bold,
+                                          fontSize: 16,
+                                        ),
+                                      ),
+                                      Text(
+                                        AppLocalizations.of(context)!.walkAway(
+                                          distToSelected != null
+                                              ? '${distToSelected.toStringAsFixed(1)} km'
+                                              : 'Calculating...',
+                                        ),
+                                        style: const TextStyle(
+                                          color: AppColors.textSecondary,
+                                          fontSize: 12,
+                                        ),
+                                      ),
+                                    ],
+                                  ),
+                                ),
+                              ],
+                            ),
+                          ),
+                          const SizedBox(height: 24),
+
+                          // 2. Nearest Station Info
+                          Text(
+                            AppLocalizations.of(context)!.nearestBoarding,
+                            style: Theme.of(context).textTheme.titleMedium
+                                ?.copyWith(fontWeight: FontWeight.bold),
+                          ),
+                          const SizedBox(height: 12),
+                          Container(
+                            padding: const EdgeInsets.all(16),
+                            decoration: BoxDecoration(
+                              color: AppColors.background,
+                              borderRadius: BorderRadius.circular(16),
+                            ),
+                            child: Row(
+                              children: [
+                                const Icon(
+                                  Icons.directions_walk_rounded,
+                                  color: AppColors.primary,
+                                ),
+                                const SizedBox(width: 12),
+                                Expanded(
+                                  child: Column(
+                                    crossAxisAlignment:
+                                        CrossAxisAlignment.start,
+                                    children: [
+                                      Text(
+                                        _nearestStation!.name,
+                                        style: const TextStyle(
+                                          fontWeight: FontWeight.bold,
+                                          fontSize: 16,
+                                        ),
+                                      ),
+                                      Text(
+                                        AppLocalizations.of(context)!.walkAway(
+                                          distToNearest != null
+                                              ? '${distToNearest.toStringAsFixed(1)} km'
+                                              : 'Calculating...',
+                                        ),
+                                        style: const TextStyle(
+                                          color: AppColors.textSecondary,
+                                          fontSize: 12,
+                                        ),
+                                      ),
+                                    ],
+                                  ),
+                                ),
+                                IconButton(
+                                  icon: const Icon(
+                                    Icons.refresh_rounded,
+                                    color: AppColors.primary,
+                                  ),
+                                  onPressed: _loadTransportHub,
+                                  tooltip: 'Refresh Route',
+                                ),
+                              ],
+                            ),
+                          ),
+                        ],
+                      );
+                    },
+                  ),
+                  const SizedBox(height: 32),
+
+                  // Next 5 Buses Section
+                  Text(
+                    AppLocalizations.of(context)!.upcomingBuses,
+                    style: Theme.of(context).textTheme.titleMedium?.copyWith(
+                      fontWeight: FontWeight.bold,
+                    ),
+                  ),
+                  const SizedBox(height: 16),
+                  if (route != null)
+                    ..._liveBuses
+                        .map(
+                          (bus) =>
+                              _BusScheduleCard(bus: bus, routeName: route.name),
+                        )
+                        .toList(),
+
+                  const SizedBox(height: 40),
+                ],
+              ),
+            ),
+          ),
+        ],
+      ),
+    );
+  }
+}
+
+class _BusScheduleCard extends StatelessWidget {
+  final BusSchedule bus;
+  final String routeName;
+  const _BusScheduleCard({required this.bus, required this.routeName});
+
+  @override
+  Widget build(BuildContext context) {
+    final l10n = AppLocalizations.of(context)!;
+    final remaining = bus.remainingMinutes;
+
+    return Container(
+      margin: const EdgeInsets.only(bottom: 12),
+      padding: const EdgeInsets.all(16),
+      decoration: BoxDecoration(
+        color: Colors.white,
+        borderRadius: BorderRadius.circular(16),
+        border: Border.all(color: AppColors.outline),
+      ),
+      child: Row(
+        children: [
+          Container(
+            padding: const EdgeInsets.all(10),
+            decoration: BoxDecoration(
+              color: AppColors.primary.withValues(alpha: 0.1),
+              borderRadius: BorderRadius.circular(12),
+            ),
+            child: const Icon(Icons.directions_bus, color: AppColors.primary),
+          ),
+          const SizedBox(width: 16),
+          Expanded(
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                Text(
+                  l10n.arrival(bus.formattedTime),
+                  style: const TextStyle(
+                    fontWeight: FontWeight.bold,
+                    fontSize: 16,
+                  ),
+                ),
+                Text(
+                  routeName,
+                  style: const TextStyle(
+                    color: AppColors.textSecondary,
+                    fontSize: 12,
+                  ),
+                ),
+              ],
+            ),
+          ),
+          Container(
+            padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 6),
+            decoration: BoxDecoration(
+              color: Colors.green.withValues(alpha: 0.1),
+              borderRadius: BorderRadius.circular(20),
+            ),
+            child: Text(
+              '${remaining > 0 ? remaining : 0} min',
+              style: const TextStyle(
+                color: Colors.green,
+                fontWeight: FontWeight.bold,
+                fontSize: 14,
+              ),
+            ),
+          ),
+        ],
+      ),
+    );
+  }
+}

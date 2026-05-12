@@ -1,0 +1,63 @@
+{
+  "appTitle": "ملاح قطار الحج",
+  "searchHint": "ابحث عن مسارات القطارات أو المواقع...",
+  "tapToSpeak": "اضغط للتحدث",
+  "currentTime": "الوقت الحالي",
+  "currentPrayer": "الآن: {name}",
+  "@currentPrayer": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "prayerTimes": "أوقات الصلاة",
+  "nextPrayer": "التالي: {name}",
+  "@nextPrayer": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "remainingTime": "الوقت المتبقي",
+  "remainingTimeLeft": "{time} متبقي",
+  "@remainingTimeLeft": {
+    "placeholders": {
+      "time": {
+        "type": "String"
+      }
+    }
+  },
+  "keySites": "محطات المشاعر",
+  "liveLocation": "الموقع المباشر",
+  "currentPosition": "الموقع الحالي",
+  "nearestBoarding": "أقرب نقطة صعود",
+  "destinationDistance": "المسافة إلى الوجهة",
+  "upcomingBuses": "القطارات القادمة",
+  "walkAway": "{distance} مشياً",
+  "@walkAway": {
+    "placeholders": {
+      "distance": {
+        "type": "String"
+      }
+    }
+  },
+  "arrival": "الوصول في {time}",
+  "@arrival": {
+    "placeholders": {
+      "time": {
+        "type": "String"
+      }
+    }
+  },
+  "arafat1": "محطة عرفات 1",
+  "arafat2": "محطة عرفات 2",
+  "arafat3": "محطة عرفات 3",
+  "muzdalifah1": "محطة مزدلفة 1",
+  "muzdalifah2": "محطة مزدلفة 2",
+  "muzdalifah3": "محطة مزدلفة 3",
+  "mina1": "محطة منى 1",
+  "mina2": "محطة منى 2",
+  "jamarat": "محطة الجمرات"
+}

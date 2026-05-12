@@ -1,0 +1,63 @@
+{
+  "appTitle": "Hac Tren Navigatörü",
+  "searchHint": "Tren rotalarını veya yerleri arayın...",
+  "tapToSpeak": "Konuşmak için Dokun",
+  "currentTime": "Şu Anki Saat",
+  "currentPrayer": "Şimdi: {name}",
+  "@currentPrayer": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "prayerTimes": "Namaz Vakitleri",
+  "nextPrayer": "Sonraki: {name}",
+  "@nextPrayer": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "remainingTime": "Kalan Süre",
+  "remainingTimeLeft": "{time} kaldı",
+  "@remainingTimeLeft": {
+    "placeholders": {
+      "time": {
+        "type": "String"
+      }
+    }
+  },
+  "keySites": "Meşair İstasyonları",
+  "liveLocation": "Canlı Konum",
+  "currentPosition": "Şu Anki Konum",
+  "nearestBoarding": "En Yakın Biniş Noktası",
+  "destinationDistance": "Hedefe Mesafe",
+  "upcomingBuses": "Gelecek Trenler",
+  "walkAway": "{distance} yürüme mesafesi",
+  "@walkAway": {
+    "placeholders": {
+      "distance": {
+        "type": "String"
+      }
+    }
+  },
+  "arrival": "{time} saatinde varış",
+  "@arrival": {
+    "placeholders": {
+      "time": {
+        "type": "String"
+      }
+    }
+  },
+  "arafat1": "Arafat İstasyonu 1",
+  "arafat2": "Arafat İstasyonu 2",
+  "arafat3": "Arafat İstasyonu 3",
+  "muzdalifah1": "Müzdelife İstasyonu 1",
+  "muzdalifah2": "Müzdelife İstasyonu 2",
+  "muzdalifah3": "Müzdelife İstasyonu 3",
+  "mina1": "Mina İstasyonu 1",
+  "mina2": "Mina İstasyonu 2",
+  "jamarat": "Cemerat İstasyonu"
+}

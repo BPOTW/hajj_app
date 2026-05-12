@@ -1,0 +1,144 @@
+import 'dart:convert';
+import 'dart:async';
+import 'package:flutter/material.dart';
+import 'package:http/http.dart' as https;
+
+class PrayerModal {
+  final String name;
+  final String time;
+  final DateTime dateTime;
+
+  PrayerModal({
+    required this.name,
+    required this.time,
+    required this.dateTime,
+  });
+}
+
+class PrayerServices with ChangeNotifier {
+  final double defaultLat = 21.4225;
+  final double defaultLong = 39.8262;
+
+  List<PrayerModal> prayers = [];
+  bool _isLoading = false;
+  bool get isLoading => _isLoading;
+
+  PrayerModal? _currentPrayer;
+  PrayerModal? _nextPrayer;
+  String _remainingTime = "--:--";
+
+  PrayerModal? get current => _currentPrayer;
+  PrayerModal? get next => _nextPrayer;
+  String get remaining => _remainingTime;
+
+  Timer? _timer;
+
+  Future<void> getPrayerTimings() async {
+    _isLoading = true;
+    notifyListeners();
+
+    try {
+      final response = await https.get(
+        Uri.parse(
+          'https://api.aladhan.com/v1/timings?latitude=$defaultLat&longitude=$defaultLong&method=4',
+        ),
+      );
+
+      if (response.statusCode == 200) {
+        final json = jsonDecode(response.body);
+        final timings = json['data']['timings'] as Map<String, dynamic>;
+        
+        final mainPrayers = ['Fajr', 'Dhuhr', 'Asr', 'Maghrib', 'Isha'];
+        final now = DateTime.now();
+        
+        prayers.clear();
+        
+        timings.forEach((key, value) {
+          if (mainPrayers.contains(key)) {
+            final timeParts = value.toString().split(':');
+            final prayerTime = DateTime(
+              now.year, 
+              now.month, 
+              now.day, 
+              int.parse(timeParts[0]), 
+              int.parse(timeParts[1])
+            );
+            
+            prayers.add(PrayerModal(
+              name: key, 
+              time: _formatTo12Hour(value.toString()), 
+              dateTime: prayerTime
+            ));
+          }
+        });
+
+        prayers.sort((a, b) => a.dateTime.compareTo(b.dateTime));
+        
+        _updatePrayerStatus();
+        _startCountdownTimer();
+      }
+    } catch (e) {
+      debugPrint("Error fetching prayer times: $e");
+    } finally {
+      _isLoading = false;
+      notifyListeners();
+    }
+  }
+
+  void _updatePrayerStatus() {
+    if (prayers.isEmpty) return;
+
+    final now = DateTime.now();
+    int nextIndex = prayers.indexWhere((p) => p.dateTime.isAfter(now));
+    
+    if (nextIndex == -1) {
+      _nextPrayer = prayers.first;
+      _currentPrayer = prayers.last;
+    } else {
+      _nextPrayer = prayers[nextIndex];
+      _currentPrayer = nextIndex == 0 ? prayers.last : prayers[nextIndex - 1];
+    }
+
+    _calculateRemainingTime();
+    notifyListeners();
+  }
+
+  void _calculateRemainingTime() {
+    if (_nextPrayer == null) return;
+
+    final now = DateTime.now();
+    var target = _nextPrayer!.dateTime;
+    
+    if (target.isBefore(now)) {
+      target = target.add(const Duration(days: 1));
+    }
+
+    final difference = target.difference(now);
+    final hours = difference.inHours;
+    final minutes = difference.inMinutes % 60;
+    
+    _remainingTime = "${hours}h ${minutes}m";
+  }
+
+  void _startCountdownTimer() {
+    _timer?.cancel();
+    _timer = Timer.periodic(const Duration(minutes: 1), (timer) {
+      _updatePrayerStatus();
+    });
+  }
+
+  String _formatTo12Hour(String time24) {
+    final parts = time24.split(':');
+    final hour = int.parse(parts[0]);
+    final minute = parts[1];
+    final period = hour >= 12 ? "PM" : "AM";
+    final hour12 = hour % 12 == 0 ? 12 : hour % 12;
+    return "$hour12:$minute $period";
+  }
+
+  @override
+  void dispose() {
+    _timer?.cancel();
+    super.dispose();
+  }
+}

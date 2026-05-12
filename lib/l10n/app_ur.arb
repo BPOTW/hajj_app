@@ -1,0 +1,63 @@
+{
+  "appTitle": "حج ٹرین نیویگیٹر",
+  "searchHint": "ٹرین کے راستے یا مقامات تلاش کریں...",
+  "tapToSpeak": "بولنے کے لیے ٹیپ کریں",
+  "currentTime": "موجودہ وقت",
+  "currentPrayer": "ابھی: {name}",
+  "@currentPrayer": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "prayerTimes": "نماز کے اوقات",
+  "nextPrayer": "اگلی نماز: {name}",
+  "@nextPrayer": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "remainingTime": "باقی وقت",
+  "remainingTimeLeft": "{time} باقی",
+  "@remainingTimeLeft": {
+    "placeholders": {
+      "time": {
+        "type": "String"
+      }
+    }
+  },
+  "keySites": "مشاعر اسٹیشنز",
+  "liveLocation": "لائیو لوکیشن",
+  "currentPosition": "موجودہ مقام",
+  "nearestBoarding": "قریب ترین بورڈنگ پوائنٹ",
+  "destinationDistance": "منزل تک کا فاصلہ",
+  "upcomingBuses": "آنے والی ٹرینیں",
+  "walkAway": "{distance} کی دوری پر",
+  "@walkAway": {
+    "placeholders": {
+      "distance": {
+        "type": "String"
+      }
+    }
+  },
+  "arrival": "{time} پر آمد",
+  "@arrival": {
+    "placeholders": {
+      "time": {
+        "type": "String"
+      }
+    }
+  },
+  "arafat1": "عرفات اسٹیشن 1",
+  "arafat2": "عرفات اسٹیشن 2",
+  "arafat3": "عرفات اسٹیشن 3",
+  "muzdalifah1": "مزدلفہ اسٹیشن 1",
+  "muzdalifah2": "مزدلفہ اسٹیشن 2",
+  "muzdalifah3": "مزدلفہ اسٹیشن 3",
+  "mina1": "منیٰ اسٹیشن 1",
+  "mina2": "منیٰ اسٹیشن 2",
+  "jamarat": "جمرات اسٹیشن"
+}

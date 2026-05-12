@@ -1,0 +1,63 @@
+{
+  "appTitle": "Navigasi Kereta Haji",
+  "searchHint": "Cari rute kereta atau situs...",
+  "tapToSpeak": "Ketuk untuk Bicara",
+  "currentTime": "Waktu Sekarang",
+  "currentPrayer": "Sekarang: {name}",
+  "@currentPrayer": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "prayerTimes": "Waktu Salat",
+  "nextPrayer": "Selanjutnya: {name}",
+  "@nextPrayer": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "remainingTime": "Sisa Waktu",
+  "remainingTimeLeft": "Sisa {time}",
+  "@remainingTimeLeft": {
+    "placeholders": {
+      "time": {
+        "type": "String"
+      }
+    }
+  },
+  "keySites": "Stasiun Masyair",
+  "liveLocation": "Lokasi Langsung",
+  "currentPosition": "Posisi Sekarang",
+  "nearestBoarding": "Titik Keberangkatan Terdekat",
+  "destinationDistance": "Jarak ke Tujuan",
+  "upcomingBuses": "Kereta Mendatang",
+  "walkAway": "{distance} jalan kaki",
+  "@walkAway": {
+    "placeholders": {
+      "distance": {
+        "type": "String"
+      }
+    }
+  },
+  "arrival": "Tiba pukul {time}",
+  "@arrival": {
+    "placeholders": {
+      "time": {
+        "type": "String"
+      }
+    }
+  },
+  "arafat1": "Stasiun Arafah 1",
+  "arafat2": "Stasiun Arafah 2",
+  "arafat3": "Stasiun Arafah 3",
+  "muzdalifah1": "Stasiun Muzdalifah 1",
+  "muzdalifah2": "Stasiun Muzdalifah 2",
+  "muzdalifah3": "Stasiun Muzdalifah 3",
+  "mina1": "Stasiun Mina 1",
+  "mina2": "Stasiun Mina 2",
+  "jamarat": "Stasiun Jamarat"
+}
