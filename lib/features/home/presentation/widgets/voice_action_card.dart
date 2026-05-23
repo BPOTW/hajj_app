@@ -24,136 +24,306 @@ class VoiceActionCard extends StatelessWidget {
     return Consumer<VoiceService>(
       builder: (context, voiceService, _) {
         final bool isLoading = voiceService.isProcessing;
+        final bool isListening = voiceService.isListening;
 
         return AnimatedContainer(
-          duration: const Duration(milliseconds: 300),
+          duration: const Duration(milliseconds: 400),
           width: double.infinity,
-          height: 140,
+          height: 155,
           decoration: BoxDecoration(
-            color: voiceService.isListening
-                ? AppColors.secondary
-                : AppColors.primary,
-            borderRadius: BorderRadius.circular(15),
-            boxShadow: voiceService.isListening
-                ? [
-                    BoxShadow(
-                      color: AppColors.secondary.withValues(alpha: 0.4),
-                      blurRadius: 15,
-                      spreadRadius: 2,
-                    ),
-                  ]
-                : [],
+            gradient: isListening
+                ? const LinearGradient(
+                    colors: [Color(0xFFD4AF37), Color(0xFFB89118)],
+                    begin: Alignment.topLeft,
+                    end: Alignment.bottomRight,
+                  )
+                : const LinearGradient(
+                    colors: [AppColors.primary, Color(0xFF0F766E)],
+                    begin: Alignment.topLeft,
+                    end: Alignment.bottomRight,
+                  ),
+            borderRadius: BorderRadius.circular(24),
+            boxShadow: [
+              BoxShadow(
+                color: isListening
+                    ? const Color(0xFFD4AF37).withValues(alpha: 0.35)
+                    : AppColors.primary.withValues(alpha: 0.15),
+                blurRadius: 16,
+                offset: const Offset(0, 6),
+                spreadRadius: isListening ? 2 : 0,
+              ),
+            ],
           ),
-          child: Material(
-            color: Colors.transparent,
-            child: InkWell(
-              onTap: isLoading
-                  ? null
-                  : () async {
-                      if (voiceService.isListening) {
-                        await voiceService.stopListening();
-                      } else {
-                        await voiceService.startListening(
-                          onResult: (words) async {
-                            // Try Local Matcher first (Fast & Offline)
-                            final localSite = LocationMatcher.match(words);
-                            if (localSite != null) {
-                              _navigateToSite(context, localSite);
-                              return;
-                            }
+          child: Center(
+            child: ClipRRect(
+              borderRadius: BorderRadius.circular(24),
+              child: Stack(
+                children: [
+                  // Decorative Geometric background circles
+                  Positioned(
+                    right: -20,
+                    top: -20,
+                    child: Container(
+                      width: 100,
+                      height: 100,
+                      decoration: BoxDecoration(
+                        shape: BoxShape.circle,
+                        color: Colors.white.withValues(alpha: 0.04),
+                      ),
+                    ),
+                  ),
+                  Positioned(
+                    left: -40,
+                    bottom: -30,
+                    child: Container(
+                      width: 140,
+                      height: 140,
+                      decoration: BoxDecoration(
+                        shape: BoxShape.circle,
+                        color: Colors.white.withValues(alpha: 0.03),
+                      ),
+                    ),
+                  ),
 
-                            // Use Gemini AI if local fails
-                            voiceService.setProcessing(true);
-                            try {
-                              final stationId =
-                                  await AiService.extractStationId(words);
-                              if (stationId != null) {
-                                final aiSite = kHajjSites.firstWhere(
-                                  (s) => s.id == stationId,
-                                );
-                                _navigateToSite(context, aiSite);
+                  // Main Interactive Layer
+                  Material(
+                    color: Colors.transparent,
+                    child: InkWell(
+                      onTap: isLoading
+                          ? null
+                          : () async {
+                              if (voiceService.isListening) {
+                                await voiceService.stopListening();
                               } else {
-                                ScaffoldMessenger.of(context).showSnackBar(
-                                  SnackBar(
-                                    content: Text(
-                                      "Could not find station for: '$words'",
-                                    ),
-                                    behavior: SnackBarBehavior.floating,
-                                  ),
+                                await voiceService.startListening(
+                                  onResult: (words) async {
+                                    // Try Local Matcher first (Fast & Offline)
+                                    final localSite = LocationMatcher.match(
+                                      words,
+                                    );
+                                    if (localSite != null) {
+                                      _navigateToSite(context, localSite);
+                                      return;
+                                    }
+
+                                    // Use Gemini AI if local fails
+                                    voiceService.setProcessing(true);
+                                    try {
+                                      final stationId =
+                                          await AiService.extractStationId(
+                                            words,
+                                          );
+                                      if (!context.mounted) return;
+                                      if (stationId != null) {
+                                        final aiSite = kHajjSites.firstWhere(
+                                          (s) => s.id == stationId,
+                                        );
+                                        _navigateToSite(context, aiSite);
+                                      } else {
+                                        ScaffoldMessenger.of(
+                                          context,
+                                        ).showSnackBar(
+                                          SnackBar(
+                                            content: Text(
+                                              "Could not find station for: '$words'",
+                                            ),
+                                            behavior: SnackBarBehavior.floating,
+                                          ),
+                                        );
+                                      }
+                                    } finally {
+                                      voiceService.setProcessing(false);
+                                    }
+                                  },
                                 );
                               }
-                            } finally {
-                              voiceService.setProcessing(false);
-                            }
-                          },
-                        );
-                      }
-                    },
-              borderRadius: BorderRadius.circular(20),
-              child: Stack(
-                alignment: Alignment.center,
-                children: [
-                  Column(
-                    mainAxisAlignment: MainAxisAlignment.center,
-                    children: [
-                      Container(
-                        padding: const EdgeInsets.all(12),
-                        decoration: BoxDecoration(
-                          color: Colors.white.withValues(alpha: 0.2),
-                          shape: BoxShape.circle,
+                            },
+                      borderRadius: BorderRadius.circular(24),
+                      child: Padding(
+                        padding: const EdgeInsets.symmetric(
+                          vertical: 16,
+                          horizontal: 36,
                         ),
-                        child: isLoading
-                            ? const SizedBox(
-                                width: 32,
-                                height: 32,
-                                child: CircularProgressIndicator(
+                        child: Column(
+                          mainAxisAlignment: MainAxisAlignment.center,
+                          children: [
+                            _ListeningPulseCircle(
+                              isListening: isListening,
+                              child: Container(
+                                width: 52,
+                                height: 52,
+                                decoration: const BoxDecoration(
                                   color: Colors.white,
-                                  strokeWidth: 3,
+                                  shape: BoxShape.circle,
+                                ),
+                                child: Center(
+                                  child: isLoading
+                                      ? const SizedBox(
+                                          width: 24,
+                                          height: 24,
+                                          child: CircularProgressIndicator(
+                                            color: AppColors.primary,
+                                            strokeWidth: 3,
+                                          ),
+                                        )
+                                      : Icon(
+                                          isListening
+                                              ? Icons.graphic_eq_rounded
+                                              : Icons.mic_rounded,
+                                          color: isListening
+                                              ? const Color(0xFFB89118)
+                                              : AppColors.primary,
+                                          size: 26,
+                                        ),
+                                ),
+                              ),
+                            ),
+                            const SizedBox(height: 12),
+                            Text(
+                              isLoading
+                                  ? "Analyzing request..."
+                                  : isListening
+                                  ? "Listening..."
+                                  : l10n.tapToSpeak,
+                              style: const TextStyle(
+                                color: Colors.white,
+                                fontWeight: FontWeight.bold,
+                                fontSize: 16,
+                                letterSpacing: 0.3,
+                              ),
+                            ),
+                            const SizedBox(height: 8),
+                            if (voiceService.lastWords.isNotEmpty && !isLoading)
+                              Padding(
+                                padding: const EdgeInsets.symmetric(
+                                  horizontal: 16,
+                                ),
+                                child: Text(
+                                  '"${voiceService.lastWords}"',
+                                  maxLines: 1,
+                                  overflow: TextOverflow.ellipsis,
+                                  textAlign: TextAlign.center,
+                                  style: const TextStyle(
+                                    color: Colors.white70,
+                                    fontStyle: FontStyle.italic,
+                                    fontSize: 11,
+                                  ),
                                 ),
                               )
-                            : Icon(
-                                voiceService.isListening
-                                    ? Icons.graphic_eq_rounded
-                                    : Icons.mic_rounded,
-                                color: Colors.white,
-                                size: 32,
+                            else
+                              Container(
+                                padding: const EdgeInsets.symmetric(
+                                  horizontal: 10,
+                                  vertical: 4,
+                                ),
+                                decoration: BoxDecoration(
+                                  color: Colors.white.withValues(alpha: 0.12),
+                                  borderRadius: BorderRadius.circular(20),
+                                ),
+                                child: const Text(
+                                  "Try: \"Take me to Mina 1\" or \"Search Jamarat\"",
+                                  style: TextStyle(
+                                    color: Colors.white70,
+                                    fontSize: 10,
+                                    fontWeight: FontWeight.w500,
+                                    letterSpacing: 0.3,
+                                  ),
+                                ),
                               ),
-                      ),
-                      const SizedBox(height: 12),
-                      Text(
-                        isLoading
-                            ? "Analyzing request..."
-                            : voiceService.isListening
-                            ? "Listening..."
-                            : l10n.tapToSpeak,
-                        style: Theme.of(context).textTheme.titleMedium
-                            ?.copyWith(
-                              color: Colors.white,
-                              fontWeight: FontWeight.bold,
-                            ),
-                      ),
-                      if (voiceService.lastWords.isNotEmpty && !isLoading)
-                        Padding(
-                          padding: const EdgeInsets.symmetric(
-                            horizontal: 20,
-                            vertical: 8,
-                          ),
-                          child: Text(
-                            '"${voiceService.lastWords}"',
-                            textAlign: TextAlign.center,
-                            style: const TextStyle(
-                              color: Colors.white70,
-                              fontStyle: FontStyle.italic,
-                              fontSize: 12,
-                            ),
-                          ),
+                          ],
                         ),
-                    ],
+                      ),
+                    ),
                   ),
                 ],
               ),
             ),
           ),
+        );
+      },
+    );
+  }
+}
+
+class _ListeningPulseCircle extends StatefulWidget {
+  final bool isListening;
+  final Widget child;
+  const _ListeningPulseCircle({required this.isListening, required this.child});
+
+  @override
+  State<_ListeningPulseCircle> createState() => _ListeningPulseCircleState();
+}
+
+class _ListeningPulseCircleState extends State<_ListeningPulseCircle>
+    with SingleTickerProviderStateMixin {
+  late AnimationController _controller;
+
+  @override
+  void initState() {
+    super.initState();
+    _controller = AnimationController(
+      vsync: this,
+      duration: const Duration(seconds: 5),
+    );
+    if (widget.isListening) {
+      _controller.repeat();
+    }
+  }
+
+  @override
+  void didUpdateWidget(covariant _ListeningPulseCircle oldWidget) {
+    super.didUpdateWidget(oldWidget);
+    if (widget.isListening && !_controller.isAnimating) {
+      _controller.repeat();
+    } else if (!widget.isListening && _controller.isAnimating) {
+      _controller.stop();
+      _controller.reset();
+    }
+  }
+
+  @override
+  void dispose() {
+    _controller.dispose();
+    super.dispose();
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    return AnimatedBuilder(
+      animation: _controller,
+      builder: (context, child) {
+        return Stack(
+          alignment: Alignment.center,
+          clipBehavior: Clip.none,
+          children: [
+            if (widget.isListening) ...[
+              Positioned(
+                width: 52 + (60 * _controller.value),
+                height: 52 + (60 * _controller.value),
+                child: Container(
+                  decoration: BoxDecoration(
+                    shape: BoxShape.circle,
+                    color: Colors.white.withValues(
+                      alpha: 0.22 * (1.0 - _controller.value),
+                    ),
+                  ),
+                ),
+              ),
+              Positioned(
+                width: 52 + (30 * _controller.value),
+                height: 52 + (30 * _controller.value),
+                child: Container(
+                  decoration: BoxDecoration(
+                    shape: BoxShape.circle,
+                    color: Colors.white.withValues(
+                      alpha: 0.32 * (1.0 - _controller.value),
+                    ),
+                  ),
+                ),
+              ),
+            ],
+            widget.child,
+          ],
         );
       },
     );

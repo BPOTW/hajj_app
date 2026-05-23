@@ -59,5 +59,49 @@
   "muzdalifah3": "محطة مزدلفة 3",
   "mina1": "محطة منى 1",
   "mina2": "محطة منى 2",
-  "jamarat": "محطة الجمرات"
+  "jamarat": "محطة الجمرات",
+  "trainsClosed": "القطارات مغلقة الآن وستفتح مجدداً في الساعة 4 صباحاً",
+  "emergencyTitle": "خدمات الطوارئ",
+  "emergencySubtitle": "أرقام الطوارئ والدعم في السعودية والحج",
+  "unifiedEmergency": "الأمن والشرطة (911)",
+  "redCrescent": "الهلال الأحمر الإسعاف",
+  "healthMinistry": "وزارة الصحة (937)",
+  "hajjMinistry": "وزارة الحج والعمرة",
+  "civilDefense": "الدفاع المدني (الحريق)",
+  "manasikTitle": "دليل مناسك الحج",
+  "activeDay": "نشط: اليوم {day}",
+  "@activeDay": {
+    "placeholders": {
+      "day": {
+        "type": "int"
+      }
+    }
+  },
+  "hajjDay": "اليوم {day}",
+  "@hajjDay": {
+    "placeholders": {
+      "day": {
+        "type": "int"
+      }
+    }
+  },
+  "testDay": "تجربة يوم",
+  "noRituals": "لا توجد مناسك محددة اليوم.\nاضغط على زر اليوم للمعاينة.",
+  "viewAll": "عرض الكل",
+  "checkTransport": "التحقق من جدول النقل",
+  "viewTransportAndSchedule": "عرض النقل والجدول",
+  "dhulHijjah": "{day} ذو الحجة",
+  "@dhulHijjah": {
+    "placeholders": {
+      "day": {
+        "type": "int"
+      }
+    }
+  },
+  "day8Name": "يوم التروية",
+  "day9Name": "يوم عرفة",
+  "day10Name": "يوم النحر (عيد الأضحى)",
+  "day11Name": "يوم التشريق الأول",
+  "day12Name": "يوم التشريق الثاني",
+  "day13Name": "يوم التشريق الثالث"
 }

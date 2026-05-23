@@ -59,5 +59,49 @@
   "muzdalifah3": "Müzdelife İstasyonu 3",
   "mina1": "Mina İstasyonu 1",
   "mina2": "Mina İstasyonu 2",
-  "jamarat": "Cemerat İstasyonu"
+  "jamarat": "Cemerat İstasyonu",
+  "trainsClosed": "Trenler şu anda kapalı ve sabah saat 4'te tekrar açılacak",
+  "emergencyTitle": "Acil Servisler",
+  "emergencySubtitle": "Suudi Arabistan ve Hac acil durum numaraları",
+  "unifiedEmergency": "Güvenlik & Polis (911)",
+  "redCrescent": "Kızılay Ambulans",
+  "healthMinistry": "Sağlık Bakanlığı Hattı",
+  "hajjMinistry": "Hac Bakanlığı Destek",
+  "civilDefense": "Sivil Savunma (İtfaiye)",
+  "manasikTitle": "Hac İbadetleri Rehberi",
+  "activeDay": "Aktif: {day}. Gün",
+  "@activeDay": {
+    "placeholders": {
+      "day": {
+        "type": "int"
+      }
+    }
+  },
+  "hajjDay": "{day}. Gün",
+  "@hajjDay": {
+    "placeholders": {
+      "day": {
+        "type": "int"
+      }
+    }
+  },
+  "testDay": "Test Günü",
+  "noRituals": "Bugün özel bir ibadet bulunmuyor.\nÖnizleme için gün düğmesine dokunun.",
+  "viewAll": "Tümünü Gör",
+  "checkTransport": "Ulaşım saatlerini kontrol et",
+  "viewTransportAndSchedule": "Ulaşım ve tarifeyi görüntüle",
+  "dhulHijjah": "{day} Zilhicce",
+  "@dhulHijjah": {
+    "placeholders": {
+      "day": {
+        "type": "int"
+      }
+    }
+  },
+  "day8Name": "Terviye Günü",
+  "day9Name": "Arefe Günü",
+  "day10Name": "Nahr Günü (Bayram)",
+  "day11Name": "Teşrik 1. Gün",
+  "day12Name": "Teşrik 2. Gün",
+  "day13Name": "Teşrik 3. Gün"
 }

@@ -263,6 +263,144 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Jamarat Station'**
   String get jamarat;
+
+  /// No description provided for @trainsClosed.
+  ///
+  /// In en, this message translates to:
+  /// **'Trains are closed now and will reopen at 4am'**
+  String get trainsClosed;
+
+  /// No description provided for @emergencyTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Emergency Assistance'**
+  String get emergencyTitle;
+
+  /// No description provided for @emergencySubtitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Quick dial KSA rescue & support services'**
+  String get emergencySubtitle;
+
+  /// No description provided for @unifiedEmergency.
+  ///
+  /// In en, this message translates to:
+  /// **'Security & Police (911)'**
+  String get unifiedEmergency;
+
+  /// No description provided for @redCrescent.
+  ///
+  /// In en, this message translates to:
+  /// **'Red Crescent Ambulance'**
+  String get redCrescent;
+
+  /// No description provided for @healthMinistry.
+  ///
+  /// In en, this message translates to:
+  /// **'Ministry of Health Help'**
+  String get healthMinistry;
+
+  /// No description provided for @hajjMinistry.
+  ///
+  /// In en, this message translates to:
+  /// **'Hajj Ministry Helpline'**
+  String get hajjMinistry;
+
+  /// No description provided for @civilDefense.
+  ///
+  /// In en, this message translates to:
+  /// **'Civil Defense (Fire)'**
+  String get civilDefense;
+
+  /// No description provided for @manasikTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Hajj Rituals Guide'**
+  String get manasikTitle;
+
+  /// No description provided for @activeDay.
+  ///
+  /// In en, this message translates to:
+  /// **'Active: Day {day}'**
+  String activeDay(int day);
+
+  /// No description provided for @hajjDay.
+  ///
+  /// In en, this message translates to:
+  /// **'Day {day}'**
+  String hajjDay(int day);
+
+  /// No description provided for @testDay.
+  ///
+  /// In en, this message translates to:
+  /// **'Test Day'**
+  String get testDay;
+
+  /// No description provided for @noRituals.
+  ///
+  /// In en, this message translates to:
+  /// **'No specific rituals today.\nTap the day button to preview.'**
+  String get noRituals;
+
+  /// No description provided for @viewAll.
+  ///
+  /// In en, this message translates to:
+  /// **'View All'**
+  String get viewAll;
+
+  /// No description provided for @checkTransport.
+  ///
+  /// In en, this message translates to:
+  /// **'Check transport schedule'**
+  String get checkTransport;
+
+  /// No description provided for @viewTransportAndSchedule.
+  ///
+  /// In en, this message translates to:
+  /// **'View transport & schedule'**
+  String get viewTransportAndSchedule;
+
+  /// No description provided for @dhulHijjah.
+  ///
+  /// In en, this message translates to:
+  /// **'Dhul-Hijjah {day}'**
+  String dhulHijjah(int day);
+
+  /// No description provided for @day8Name.
+  ///
+  /// In en, this message translates to:
+  /// **'Yawm al-Tarwiyah'**
+  String get day8Name;
+
+  /// No description provided for @day9Name.
+  ///
+  /// In en, this message translates to:
+  /// **'Yawm al-Arafah'**
+  String get day9Name;
+
+  /// No description provided for @day10Name.
+  ///
+  /// In en, this message translates to:
+  /// **'Yawm al-Nahr (Eid)'**
+  String get day10Name;
+
+  /// No description provided for @day11Name.
+  ///
+  /// In en, this message translates to:
+  /// **'Tashriq Day 1'**
+  String get day11Name;
+
+  /// No description provided for @day12Name.
+  ///
+  /// In en, this message translates to:
+  /// **'Tashriq Day 2'**
+  String get day12Name;
+
+  /// No description provided for @day13Name.
+  ///
+  /// In en, this message translates to:
+  /// **'Tashriq Day 3'**
+  String get day13Name;
 }
 
 class _AppLocalizationsDelegate

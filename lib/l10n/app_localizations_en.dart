@@ -95,4 +95,80 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get jamarat => 'Jamarat Station';
+
+  @override
+  String get trainsClosed => 'Trains are closed now and will reopen at 4am';
+
+  @override
+  String get emergencyTitle => 'Emergency Assistance';
+
+  @override
+  String get emergencySubtitle => 'Quick dial KSA rescue & support services';
+
+  @override
+  String get unifiedEmergency => 'Security & Police (911)';
+
+  @override
+  String get redCrescent => 'Red Crescent Ambulance';
+
+  @override
+  String get healthMinistry => 'Ministry of Health Help';
+
+  @override
+  String get hajjMinistry => 'Hajj Ministry Helpline';
+
+  @override
+  String get civilDefense => 'Civil Defense (Fire)';
+
+  @override
+  String get manasikTitle => 'Hajj Rituals Guide';
+
+  @override
+  String activeDay(int day) {
+    return 'Active: Day $day';
+  }
+
+  @override
+  String hajjDay(int day) {
+    return 'Day $day';
+  }
+
+  @override
+  String get testDay => 'Test Day';
+
+  @override
+  String get noRituals =>
+      'No specific rituals today.\nTap the day button to preview.';
+
+  @override
+  String get viewAll => 'View All';
+
+  @override
+  String get checkTransport => 'Check transport schedule';
+
+  @override
+  String get viewTransportAndSchedule => 'View transport & schedule';
+
+  @override
+  String dhulHijjah(int day) {
+    return 'Dhul-Hijjah $day';
+  }
+
+  @override
+  String get day8Name => 'Yawm al-Tarwiyah';
+
+  @override
+  String get day9Name => 'Yawm al-Arafah';
+
+  @override
+  String get day10Name => 'Yawm al-Nahr (Eid)';
+
+  @override
+  String get day11Name => 'Tashriq Day 1';
+
+  @override
+  String get day12Name => 'Tashriq Day 2';
+
+  @override
+  String get day13Name => 'Tashriq Day 3';
 }

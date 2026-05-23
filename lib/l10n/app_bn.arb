@@ -59,5 +59,49 @@
   "muzdalifah3": "মুজদালিফা স্টেশন ৩",
   "mina1": "মিনা স্টেশন ১",
   "mina2": "মিনা স্টেশন ২",
-  "jamarat": "জামারাত স্টেশন"
+  "jamarat": "জামারাত স্টেশন",
+  "trainsClosed": "ট্রেনগুলি এখন বন্ধ আছে এবং ভোর ৪ টায় আবার চালু হবে",
+  "emergencyTitle": "জরুরি সেবা",
+  "emergencySubtitle": "সৌদি আরব এবং হজ সংক্রান্ত জরুরি নম্বর",
+  "unifiedEmergency": "নিরাপত্তা ও পুলিশ (৯১১)",
+  "redCrescent": "রেড ক্রিসেন্ট অ্যাম্বুলেন্স",
+  "healthMinistry": "স্বাস্থ্য মন্ত্রণালয় হেল্পলাইন",
+  "hajjMinistry": "হজ মন্ত্রণালয় হেল্পলাইন",
+  "civilDefense": "সিভিল ডিফেন্স (ফায়ার)",
+  "manasikTitle": "হজ পালনের নির্দেশিকা",
+  "activeDay": "সক্রিয়: {day} তম দিন",
+  "@activeDay": {
+    "placeholders": {
+      "day": {
+        "type": "int"
+      }
+    }
+  },
+  "hajjDay": "{day} তম দিন",
+  "@hajjDay": {
+    "placeholders": {
+      "day": {
+        "type": "int"
+      }
+    }
+  },
+  "testDay": "পরীক্ষামূলক দিন",
+  "noRituals": "আজ বিশেষ কোনো হজ পালনের কাজ নেই।\nপূর্বরূপ দেখতে দিনের বাটনে চাপুন।",
+  "viewAll": "সব দেখুন",
+  "checkTransport": "যাতায়াত সূচি চেক করুন",
+  "viewTransportAndSchedule": "যাতায়াত ও সময়সূচী দেখুন",
+  "dhulHijjah": "{day} জিলহজ্জ",
+  "@dhulHijjah": {
+    "placeholders": {
+      "day": {
+        "type": "int"
+      }
+    }
+  },
+  "day8Name": "তারবিয়ার দিন (৮ম দিন)",
+  "day9Name": "আরাফাতের দিন (৯ম দিন)",
+  "day10Name": "নহরের দিন (১০ম দিন - ঈদ)",
+  "day11Name": "তাশরিক ১ম দিন",
+  "day12Name": "তাশরিক ২য় দিন",
+  "day13Name": "তাশরিক ৩য় দিন"
 }

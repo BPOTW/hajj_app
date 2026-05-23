@@ -95,4 +95,82 @@ class AppLocalizationsTr extends AppLocalizations {
 
   @override
   String get jamarat => 'Cemerat İstasyonu';
+
+  @override
+  String get trainsClosed =>
+      'Trenler şu anda kapalı ve sabah saat 4\'te tekrar açılacak';
+
+  @override
+  String get emergencyTitle => 'Acil Servisler';
+
+  @override
+  String get emergencySubtitle =>
+      'Suudi Arabistan ve Hac acil durum numaraları';
+
+  @override
+  String get unifiedEmergency => 'Güvenlik & Polis (911)';
+
+  @override
+  String get redCrescent => 'Kızılay Ambulans';
+
+  @override
+  String get healthMinistry => 'Sağlık Bakanlığı Hattı';
+
+  @override
+  String get hajjMinistry => 'Hac Bakanlığı Destek';
+
+  @override
+  String get civilDefense => 'Sivil Savunma (İtfaiye)';
+
+  @override
+  String get manasikTitle => 'Hac İbadetleri Rehberi';
+
+  @override
+  String activeDay(int day) {
+    return 'Aktif: $day. Gün';
+  }
+
+  @override
+  String hajjDay(int day) {
+    return '$day. Gün';
+  }
+
+  @override
+  String get testDay => 'Test Günü';
+
+  @override
+  String get noRituals =>
+      'Bugün özel bir ibadet bulunmuyor.\nÖnizleme için gün düğmesine dokunun.';
+
+  @override
+  String get viewAll => 'Tümünü Gör';
+
+  @override
+  String get checkTransport => 'Ulaşım saatlerini kontrol et';
+
+  @override
+  String get viewTransportAndSchedule => 'Ulaşım ve tarifeyi görüntüle';
+
+  @override
+  String dhulHijjah(int day) {
+    return '$day Zilhicce';
+  }
+
+  @override
+  String get day8Name => 'Terviye Günü';
+
+  @override
+  String get day9Name => 'Arefe Günü';
+
+  @override
+  String get day10Name => 'Nahr Günü (Bayram)';
+
+  @override
+  String get day11Name => 'Teşrik 1. Gün';
+
+  @override
+  String get day12Name => 'Teşrik 2. Gün';
+
+  @override
+  String get day13Name => 'Teşrik 3. Gün';
 }

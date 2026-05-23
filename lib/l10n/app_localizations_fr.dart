@@ -96,4 +96,82 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String get jamarat => 'Station Jamarat';
+
+  @override
+  String get trainsClosed =>
+      'Les trains sont fermés pour le moment et rouvriront à 4h00';
+
+  @override
+  String get emergencyTitle => 'Services d\'Urgence';
+
+  @override
+  String get emergencySubtitle =>
+      'Numéros d\'urgence en Arabie Saoudite et Hajj';
+
+  @override
+  String get unifiedEmergency => 'Sécurité & Police (911)';
+
+  @override
+  String get redCrescent => 'Ambulance Croissant-Rouge';
+
+  @override
+  String get healthMinistry => 'Assistance Ministère Santé';
+
+  @override
+  String get hajjMinistry => 'Assistance Ministère Hajj';
+
+  @override
+  String get civilDefense => 'Défense Civile (Pompiers)';
+
+  @override
+  String get manasikTitle => 'Guide des Rites du Hajj';
+
+  @override
+  String activeDay(int day) {
+    return 'Actif : Jour $day';
+  }
+
+  @override
+  String hajjDay(int day) {
+    return 'Jour $day';
+  }
+
+  @override
+  String get testDay => 'Jour Test';
+
+  @override
+  String get noRituals =>
+      'Aucun rite spécifique aujourd\'hui.\nAppuyez sur le bouton du jour pour un aperçu.';
+
+  @override
+  String get viewAll => 'Voir tout';
+
+  @override
+  String get checkTransport => 'Vérifier les horaires de transport';
+
+  @override
+  String get viewTransportAndSchedule => 'Voir transport & horaires';
+
+  @override
+  String dhulHijjah(int day) {
+    return '$day Dhul-Hijjah';
+  }
+
+  @override
+  String get day8Name => 'Jour de Tarwiyah';
+
+  @override
+  String get day9Name => 'Jour d\'Arafah';
+
+  @override
+  String get day10Name => 'Jour de Nahr (Aïd)';
+
+  @override
+  String get day11Name => 'Tashriq Jour 1';
+
+  @override
+  String get day12Name => 'Tashriq Jour 2';
+
+  @override
+  String get day13Name => 'Tashriq Jour 3';
 }

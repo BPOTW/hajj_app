@@ -95,4 +95,81 @@ class AppLocalizationsId extends AppLocalizations {
 
   @override
   String get jamarat => 'Stasiun Jamarat';
+
+  @override
+  String get trainsClosed =>
+      'Kereta sekarang tutup dan akan buka kembali jam 4 pagi';
+
+  @override
+  String get emergencyTitle => 'Layanan Darurat';
+
+  @override
+  String get emergencySubtitle => 'Nomor darurat di Arab Saudi & bantuan Haji';
+
+  @override
+  String get unifiedEmergency => 'Keamanan & Polisi (911)';
+
+  @override
+  String get redCrescent => 'Ambulans Bulan Sabit Merah';
+
+  @override
+  String get healthMinistry => 'Layanan Kementerian Kesehatan';
+
+  @override
+  String get hajjMinistry => 'Layanan Kementerian Haji';
+
+  @override
+  String get civilDefense => 'Pemadam Kebakaran (998)';
+
+  @override
+  String get manasikTitle => 'Panduan Manasik Haji';
+
+  @override
+  String activeDay(int day) {
+    return 'Aktif: Hari $day';
+  }
+
+  @override
+  String hajjDay(int day) {
+    return 'Hari $day';
+  }
+
+  @override
+  String get testDay => 'Uji Hari';
+
+  @override
+  String get noRituals =>
+      'Tidak ada manasik khusus hari ini.\nKetuk tombol hari untuk pratinjau.';
+
+  @override
+  String get viewAll => 'Lihat Semua';
+
+  @override
+  String get checkTransport => 'Cek jadwal transportasi';
+
+  @override
+  String get viewTransportAndSchedule => 'Lihat transportasi & jadwal';
+
+  @override
+  String dhulHijjah(int day) {
+    return '$day Dzulhijjah';
+  }
+
+  @override
+  String get day8Name => 'Hari Tarwiyah';
+
+  @override
+  String get day9Name => 'Hari Arafah';
+
+  @override
+  String get day10Name => 'Hari Nahr (Idul Adha)';
+
+  @override
+  String get day11Name => 'Hari Tasyrik ke-1';
+
+  @override
+  String get day12Name => 'Hari Tasyrik ke-2';
+
+  @override
+  String get day13Name => 'Hari Tasyrik ke-3';
 }

@@ -16,8 +16,13 @@ class PrayerModal {
 }
 
 class PrayerServices with ChangeNotifier {
-  final double defaultLat = 21.4225;
-  final double defaultLong = 39.8262;
+  /// Fallback coordinates (Makkah al-Mukarramah) used when GPS is unavailable.
+  static const double _fallbackLat = 21.4225;
+  static const double _fallbackLng = 39.8262;
+
+  /// The last coordinates used to fetch prayer times.
+  double _lat = _fallbackLat;
+  double _lng = _fallbackLng;
 
   List<PrayerModal> prayers = [];
   bool _isLoading = false;
@@ -33,47 +38,63 @@ class PrayerServices with ChangeNotifier {
 
   Timer? _timer;
 
-  Future<void> getPrayerTimings() async {
+  /// Fetches prayer times for the given [lat]/[lng].
+  /// Falls back to Makkah coordinates when either is null.
+  Future<void> getPrayerTimings({double? lat, double? lng}) async {
+    final useLat = lat ?? _fallbackLat;
+    final useLng = lng ?? _fallbackLng;
+
+    // Skip redundant network call when position hasn't changed by more than
+    // ~500 m (0.005°) and we already have data.
+    if ((useLat - _lat).abs() < 0.005 &&
+        (useLng - _lng).abs() < 0.005 &&
+        prayers.isNotEmpty) {
+      return;
+    }
+
+    _lat = useLat;
+    _lng = useLng;
+
     _isLoading = true;
     notifyListeners();
 
     try {
       final response = await https.get(
         Uri.parse(
-          'https://api.aladhan.com/v1/timings?latitude=$defaultLat&longitude=$defaultLong&method=4',
+          'https://api.aladhan.com/v1/timings?latitude=$_lat&longitude=$_lng&method=4',
         ),
       );
 
       if (response.statusCode == 200) {
         final json = jsonDecode(response.body);
         final timings = json['data']['timings'] as Map<String, dynamic>;
-        
-        final mainPrayers = ['Fajr', 'Dhuhr', 'Asr', 'Maghrib', 'Isha'];
+
+        const mainPrayers = ['Fajr', 'Dhuhr', 'Asr', 'Maghrib', 'Isha'];
         final now = DateTime.now();
-        
+
         prayers.clear();
-        
+
         timings.forEach((key, value) {
           if (mainPrayers.contains(key)) {
             final timeParts = value.toString().split(':');
             final prayerTime = DateTime(
-              now.year, 
-              now.month, 
-              now.day, 
-              int.parse(timeParts[0]), 
-              int.parse(timeParts[1])
+              now.year,
+              now.month,
+              now.day,
+              int.parse(timeParts[0]),
+              int.parse(timeParts[1]),
             );
-            
+
             prayers.add(PrayerModal(
-              name: key, 
-              time: _formatTo12Hour(value.toString()), 
-              dateTime: prayerTime
+              name: key,
+              time: _formatTo12Hour(value.toString()),
+              dateTime: prayerTime,
             ));
           }
         });
 
         prayers.sort((a, b) => a.dateTime.compareTo(b.dateTime));
-        
+
         _updatePrayerStatus();
         _startCountdownTimer();
       }
@@ -85,12 +106,21 @@ class PrayerServices with ChangeNotifier {
     }
   }
 
+  /// Called by [ChangeNotifierProxyProvider] whenever [LocationProvider]
+  /// reports a new position. Triggers a prayer-time refresh when the
+  /// device has moved far enough to warrant one.
+  void updateLocation(double? lat, double? lng) {
+    if (lat != null && lng != null) {
+      getPrayerTimings(lat: lat, lng: lng);
+    }
+  }
+
   void _updatePrayerStatus() {
     if (prayers.isEmpty) return;
 
     final now = DateTime.now();
-    int nextIndex = prayers.indexWhere((p) => p.dateTime.isAfter(now));
-    
+    final nextIndex = prayers.indexWhere((p) => p.dateTime.isAfter(now));
+
     if (nextIndex == -1) {
       _nextPrayer = prayers.first;
       _currentPrayer = prayers.last;
@@ -108,7 +138,7 @@ class PrayerServices with ChangeNotifier {
 
     final now = DateTime.now();
     var target = _nextPrayer!.dateTime;
-    
+
     if (target.isBefore(now)) {
       target = target.add(const Duration(days: 1));
     }
@@ -116,13 +146,13 @@ class PrayerServices with ChangeNotifier {
     final difference = target.difference(now);
     final hours = difference.inHours;
     final minutes = difference.inMinutes % 60;
-    
+
     _remainingTime = "${hours}h ${minutes}m";
   }
 
   void _startCountdownTimer() {
     _timer?.cancel();
-    _timer = Timer.periodic(const Duration(minutes: 1), (timer) {
+    _timer = Timer.periodic(const Duration(minutes: 1), (_) {
       _updatePrayerStatus();
     });
   }

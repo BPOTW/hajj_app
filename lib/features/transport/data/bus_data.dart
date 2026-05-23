@@ -34,27 +34,48 @@ class BusRoute {
   final List<BusStop> stops;
   final List<LatLng> polylinePoints;
   final int intervalMinutes;
+  final int startHour;
+  final int endHour;
 
   BusRoute({
     required this.id,
     required this.name,
     required this.stops,
     required this.polylinePoints,
-    this.intervalMinutes = 10,
+    this.intervalMinutes = 6,
+    this.startHour = 4,
+    this.endHour = 24,
   });
 
+  bool isServiceActive(DateTime now) {
+    return now.hour >= startHour && now.hour < endHour;
+  }
+
   List<BusSchedule> getUpcomingBuses(DateTime now, {int count = 5}) {
+    if (!isServiceActive(now)) {
+      return [];
+    }
+
     final startOfDay = DateTime(now.year, now.month, now.day);
-    final minutesSinceStart = now.difference(startOfDay).inMinutes;
+    final serviceStartTime = startOfDay.add(Duration(hours: startHour));
+    final minutesSinceServiceStart = now.difference(serviceStartTime).inMinutes;
 
-    final nextIntervalCount = (minutesSinceStart / intervalMinutes).ceil();
+    int nextIntervalCount = 0;
+    if (minutesSinceServiceStart > 0) {
+      nextIntervalCount = (minutesSinceServiceStart / intervalMinutes).ceil();
+    }
 
-    return List.generate(count, (index) {
-      final arrivalTime = startOfDay.add(
+    List<BusSchedule> schedules = [];
+    for (int index = 0; index < count; index++) {
+      final arrivalTime = serviceStartTime.add(
         Duration(minutes: (nextIntervalCount + index) * intervalMinutes),
       );
-      return BusSchedule(arrivalTime: arrivalTime);
-    });
+      final serviceEndTime = startOfDay.add(Duration(hours: endHour));
+      if (arrivalTime.isBefore(serviceEndTime) || arrivalTime.isAtSameMomentAs(serviceEndTime)) {
+        schedules.add(BusSchedule(arrivalTime: arrivalTime));
+      }
+    }
+    return schedules;
   }
 }
 
@@ -62,7 +83,9 @@ final List<BusRoute> kBusRoutes = [
   BusRoute(
     id: 'mashair_route',
     name: 'Mashair Metro Connect',
-    intervalMinutes: 10,
+    intervalMinutes: 6,
+    startHour: 4,
+    endHour: 24,
     stops: [
       BusStop(
         id: 'arafat_1',

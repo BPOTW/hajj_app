@@ -9,6 +9,7 @@ import 'providers/prayer_provider.dart';
 import 'providers/locale_provider.dart';
 import 'providers/location_provider.dart';
 import 'core/services/voice_service.dart';
+import 'providers/manasik_provider.dart';
 
 Future<void> main() async {
   WidgetsFlutterBinding.ensureInitialized();
@@ -16,17 +17,28 @@ Future<void> main() async {
   runApp(
     MultiProvider(
       providers: [
-        ChangeNotifierProvider(
-          create: (_) => PrayerServices()..getPrayerTimings(),
-        ),
-        ChangeNotifierProvider(create: (_) => LocaleProvider()),
+        // LocationProvider must come first so PrayerServices can depend on it.
         ChangeNotifierProvider(create: (_) => LocationProvider()..startTracking()),
+        ChangeNotifierProvider(create: (_) => LocaleProvider()),
         ChangeNotifierProvider(create: (_) => VoiceService()),
+        ChangeNotifierProvider(create: (_) => ManasikProvider()),
+
+        // PrayerServices updates its prayer times whenever LocationProvider
+        // reports a new GPS fix (real or mock).
+        ChangeNotifierProxyProvider<LocationProvider, PrayerServices>(
+          create: (_) => PrayerServices()..getPrayerTimings(),
+          update: (_, locationProvider, prayerServices) {
+            final pos = locationProvider.currentPosition;
+            prayerServices!.updateLocation(pos?.latitude, pos?.longitude);
+            return prayerServices;
+          },
+        ),
       ],
       child: const HajjApp(),
     ),
   );
 }
+
 
 class HajjApp extends StatelessWidget {
   const HajjApp({super.key});

@@ -59,5 +59,49 @@
   "muzdalifah3": "Station Muzdalifah 3",
   "mina1": "Station Mina 1",
   "mina2": "Station Mina 2",
-  "jamarat": "Station Jamarat"
+  "jamarat": "Station Jamarat",
+  "trainsClosed": "Les trains sont fermés pour le moment et rouvriront à 4h00",
+  "emergencyTitle": "Services d'Urgence",
+  "emergencySubtitle": "Numéros d'urgence en Arabie Saoudite et Hajj",
+  "unifiedEmergency": "Sécurité & Police (911)",
+  "redCrescent": "Ambulance Croissant-Rouge",
+  "healthMinistry": "Assistance Ministère Santé",
+  "hajjMinistry": "Assistance Ministère Hajj",
+  "civilDefense": "Défense Civile (Pompiers)",
+  "manasikTitle": "Guide des Rites du Hajj",
+  "activeDay": "Actif : Jour {day}",
+  "@activeDay": {
+    "placeholders": {
+      "day": {
+        "type": "int"
+      }
+    }
+  },
+  "hajjDay": "Jour {day}",
+  "@hajjDay": {
+    "placeholders": {
+      "day": {
+        "type": "int"
+      }
+    }
+  },
+  "testDay": "Jour Test",
+  "noRituals": "Aucun rite spécifique aujourd'hui.\nAppuyez sur le bouton du jour pour un aperçu.",
+  "viewAll": "Voir tout",
+  "checkTransport": "Vérifier les horaires de transport",
+  "viewTransportAndSchedule": "Voir transport & horaires",
+  "dhulHijjah": "{day} Dhul-Hijjah",
+  "@dhulHijjah": {
+    "placeholders": {
+      "day": {
+        "type": "int"
+      }
+    }
+  },
+  "day8Name": "Jour de Tarwiyah",
+  "day9Name": "Jour d'Arafah",
+  "day10Name": "Jour de Nahr (Aïd)",
+  "day11Name": "Tashriq Jour 1",
+  "day12Name": "Tashriq Jour 2",
+  "day13Name": "Tashriq Jour 3"
 }

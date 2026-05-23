@@ -95,4 +95,81 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get jamarat => 'محطة الجمرات';
+
+  @override
+  String get trainsClosed =>
+      'القطارات مغلقة الآن وستفتح مجدداً في الساعة 4 صباحاً';
+
+  @override
+  String get emergencyTitle => 'خدمات الطوارئ';
+
+  @override
+  String get emergencySubtitle => 'أرقام الطوارئ والدعم في السعودية والحج';
+
+  @override
+  String get unifiedEmergency => 'الأمن والشرطة (911)';
+
+  @override
+  String get redCrescent => 'الهلال الأحمر الإسعاف';
+
+  @override
+  String get healthMinistry => 'وزارة الصحة (937)';
+
+  @override
+  String get hajjMinistry => 'وزارة الحج والعمرة';
+
+  @override
+  String get civilDefense => 'الدفاع المدني (الحريق)';
+
+  @override
+  String get manasikTitle => 'دليل مناسك الحج';
+
+  @override
+  String activeDay(int day) {
+    return 'نشط: اليوم $day';
+  }
+
+  @override
+  String hajjDay(int day) {
+    return 'اليوم $day';
+  }
+
+  @override
+  String get testDay => 'تجربة يوم';
+
+  @override
+  String get noRituals =>
+      'لا توجد مناسك محددة اليوم.\nاضغط على زر اليوم للمعاينة.';
+
+  @override
+  String get viewAll => 'عرض الكل';
+
+  @override
+  String get checkTransport => 'التحقق من جدول النقل';
+
+  @override
+  String get viewTransportAndSchedule => 'عرض النقل والجدول';
+
+  @override
+  String dhulHijjah(int day) {
+    return '$day ذو الحجة';
+  }
+
+  @override
+  String get day8Name => 'يوم التروية';
+
+  @override
+  String get day9Name => 'يوم عرفة';
+
+  @override
+  String get day10Name => 'يوم النحر (عيد الأضحى)';
+
+  @override
+  String get day11Name => 'يوم التشريق الأول';
+
+  @override
+  String get day12Name => 'يوم التشريق الثاني';
+
+  @override
+  String get day13Name => 'يوم التشريق الثالث';
 }
