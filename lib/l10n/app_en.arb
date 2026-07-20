@@ -103,5 +103,13 @@
   "day10Name": "Yawm al-Nahr (Eid)",
   "day11Name": "Tashriq Day 1",
   "day12Name": "Tashriq Day 2",
-  "day13Name": "Tashriq Day 3"
+  "day13Name": "Tashriq Day 3",
+  "directions": "Directions",
+  "nextStation": "Next Station",
+  "lastStation": "Last Station (Terminus)",
+  "routeOverview": "Route Overview",
+  "previousStation": "Previous Station",
+  "routeTimeline": "Route Stations",
+  "startOfRoute": "Start of Route (Origin)",
+  "endOfRoute": "End of Route (Terminus)"
 }

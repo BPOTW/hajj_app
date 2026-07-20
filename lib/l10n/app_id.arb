@@ -103,5 +103,13 @@
   "day10Name": "Hari Nahr (Idul Adha)",
   "day11Name": "Hari Tasyrik ke-1",
   "day12Name": "Hari Tasyrik ke-2",
-  "day13Name": "Hari Tasyrik ke-3"
+  "day13Name": "Hari Tasyrik ke-3",
+  "directions": "Petunjuk Arah",
+  "nextStation": "Stasiun Berikutnya",
+  "lastStation": "Stasiun Terakhir (Terminus)",
+  "routeOverview": "Tinjauan Rute",
+  "previousStation": "Stasiun Sebelumnya",
+  "routeTimeline": "Stasiun Rute",
+  "startOfRoute": "Awal Rute",
+  "endOfRoute": "Akhir Rute"
 }

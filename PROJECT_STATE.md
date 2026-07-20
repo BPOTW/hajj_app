@@ -41,11 +41,22 @@
             - Handled full translation in all 7 supported languages: English, Urdu, Arabic, Turkish, French, Bengali, and Indonesian.
             - Appended all necessary UI localization keys across all 7 `.arb` files and compiled using `flutter gen-l10n` successfully.
             - Integrated translations directly into `HomeManasikSection` and `ManasikGuidePage`.
+- **Maps Key Integration**: Built a dynamic injection script in `build.gradle.kts` to automatically pass the `GOOGLE_MAPS_API_KEY` from `.env` to `local.properties` at build time, ensuring keys are never hardcoded in version control.
+- **Voice Command & Microphone Listening Optimizations**:
+    - Fixed the location matching algorithm in `LocationMatcher` to sort phrases by length descending before executing contains-matching, preventing sub-phrases like "meen" from overriding more specific matches like "meena 2".
+    - Upgraded `VoiceService` configuration by extending `listenFor` to 60 seconds (listening as long as speaking) and set `pauseFor` to 5 seconds of silence before turning off.
+- **Interactive Train Route Overview Page**:
+    - Created a separate, highly polished `RouteStationsPage` containing a comprehensive interactive vertical station timeline.
+    - The selected station in the timeline pulses dynamically in emerald green, with neutral gray nodes representing other stations.
+    - Tapping any station in the timeline dynamically updates the focus and recalculates the "Previous" and "Next" stations on the fly.
+    - Calculated dynamic walking distances from the user's live coordinates for all stations in the timeline.
+    - Linked the "Next Station" card on the `SiteTransportPage` to the `RouteStationsPage` with a slide-up transition, passing the current station to pre-select it instantly.
+    - Localized all UI labels ("Route Overview", "Previous Station", "Route Stations", etc.) in English, Urdu, Arabic, Turkish, French, Bengali, and Indonesian.
+    - **Hajj 2026 Auto-Detection Alignment**:
+        - Shifted the chronological reference start date in `ManasikProvider` from June 4, 2025 to **May 25, 2026** (8th of Dhul-Hijjah 1447 AH).
+        - Upgraded the algorithm to align Gregorian date differences at midnight, guaranteeing clean daily transitions exactly at local midnight.
 ### Next Steps
 - **Functional Search**: Implement bus route and site search on the Home Screen.
 - **Persistent Locale**: Save the user's language preference using `shared_preferences`.
 - **iOS Configuration**: Setup Maps SDK and permissions for iOS.
-
-### Known Issues / Technical Debt
-- Directions API requires a valid MAPS_API_KEY in `.env` to show user-to-station walking paths.
 

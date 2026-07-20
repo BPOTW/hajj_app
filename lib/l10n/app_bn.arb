@@ -103,5 +103,13 @@
   "day10Name": "নহরের দিন (১০ম দিন - ঈদ)",
   "day11Name": "তাশরিক ১ম দিন",
   "day12Name": "তাশরিক ২য় দিন",
-  "day13Name": "তাশরিক ৩য় দিন"
+  "day13Name": "তাশরিক ৩য় দিন",
+  "directions": "দিকনির্দেশ",
+  "nextStation": "পরবর্তী স্টেশন",
+  "lastStation": "শেষ স্টেশন (টার্মিনাস)",
+  "routeOverview": "রুট ওভারভিউ",
+  "previousStation": "পূর্ববর্তী স্টেশন",
+  "routeTimeline": "রুটের স্টেশনসমূহ",
+  "startOfRoute": "রুটের শুরু",
+  "endOfRoute": "রুটের শেষ"
 }

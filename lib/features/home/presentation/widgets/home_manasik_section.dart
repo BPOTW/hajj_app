@@ -70,57 +70,46 @@ class HomeManasikSection extends StatelessWidget {
                   ],
                 ),
                 // ── Day cycle/test button ───────────────────────────────────
-                GestureDetector(
-                  onTap: () => provider.cycleDay(),
-                  child: Container(
-                    padding: const EdgeInsets.symmetric(
-                      horizontal: 10,
-                      vertical: 5,
-                    ),
-                    decoration: BoxDecoration(
+                Container(
+                  padding: const EdgeInsets.symmetric(
+                    horizontal: 10,
+                    vertical: 5,
+                  ),
+                  decoration: BoxDecoration(
+                    color: provider.isOverridden
+                        ? AppColors.primary.withValues(alpha: 0.1)
+                        : AppColors.secondary.withValues(alpha: 0.1),
+                    borderRadius: BorderRadius.circular(12),
+                    border: Border.all(
                       color: provider.isOverridden
-                          ? AppColors.primary.withValues(alpha: 0.1)
-                          : AppColors.secondary.withValues(alpha: 0.1),
-                      borderRadius: BorderRadius.circular(12),
-                      border: Border.all(
+                          ? AppColors.primary.withValues(alpha: 0.3)
+                          : AppColors.secondary.withValues(alpha: 0.25),
+                    ),
+                  ),
+                  child: Row(
+                    mainAxisSize: MainAxisSize.min,
+                    children: [
+                      Icon(
+                        provider.isOverridden
+                            ? Icons.science_rounded
+                            : Icons.today_rounded,
+                        size: 12,
                         color: provider.isOverridden
-                            ? AppColors.primary.withValues(alpha: 0.3)
-                            : AppColors.secondary.withValues(alpha: 0.25),
+                            ? AppColors.primary
+                            : AppColors.secondary,
                       ),
-                    ),
-                    child: Row(
-                      mainAxisSize: MainAxisSize.min,
-                      children: [
-                        Icon(
-                          provider.isOverridden
-                              ? Icons.science_rounded
-                              : Icons.today_rounded,
-                          size: 12,
+                      const SizedBox(width: 4),
+                      Text(
+                        l10n.hajjDay(day),
+                        style: TextStyle(
+                          fontSize: 10,
+                          fontWeight: FontWeight.bold,
                           color: provider.isOverridden
                               ? AppColors.primary
                               : AppColors.secondary,
                         ),
-                        const SizedBox(width: 4),
-                        Text(
-                          l10n.hajjDay(day),
-                          style: TextStyle(
-                            fontSize: 10,
-                            fontWeight: FontWeight.bold,
-                            color: provider.isOverridden
-                                ? AppColors.primary
-                                : AppColors.secondary,
-                          ),
-                        ),
-                        const SizedBox(width: 3),
-                        Icon(
-                          Icons.swap_horiz_rounded,
-                          size: 12,
-                          color: provider.isOverridden
-                              ? AppColors.primary
-                              : AppColors.secondary,
-                        ),
-                      ],
-                    ),
+                      ),
+                    ],
                   ),
                 ),
               ],

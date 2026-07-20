@@ -103,5 +103,13 @@
   "day10Name": "یوم النحر (عید)",
   "day11Name": "ایام تشریق - دن 1",
   "day12Name": "ایام تشریق - دن 2",
-  "day13Name": "ایام تشریق - دن 3"
+  "day13Name": "ایام تشریق - دن 3",
+  "directions": "راستہ دکھائیں",
+  "nextStation": "اگلا اسٹیشن",
+  "lastStation": "آخری اسٹیشن (ٹرمینل)",
+  "routeOverview": "راستے کا جائزہ",
+  "previousStation": "پچھلا اسٹیشن",
+  "routeTimeline": "راستے کے اسٹیشنز",
+  "startOfRoute": "راستے کا آغاز",
+  "endOfRoute": "راستے کا اختتام"
 }

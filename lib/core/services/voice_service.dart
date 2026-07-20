@@ -61,8 +61,8 @@ class VoiceService extends ChangeNotifier {
             }
             notifyListeners();
           },
-          listenFor: const Duration(seconds: 5),
-          pauseFor: const Duration(seconds: 3),
+          listenFor: const Duration(seconds: 60),
+          pauseFor: const Duration(seconds: 5),
           localeId: 'en_US',
         );
       }

@@ -103,5 +103,13 @@
   "day10Name": "Jour de Nahr (Aïd)",
   "day11Name": "Tashriq Jour 1",
   "day12Name": "Tashriq Jour 2",
-  "day13Name": "Tashriq Jour 3"
+  "day13Name": "Tashriq Jour 3",
+  "directions": "Directions",
+  "nextStation": "Prochaine station",
+  "lastStation": "Dernière station (Terminus)",
+  "routeOverview": "Aperçu de l'itinéraire",
+  "previousStation": "Station précédente",
+  "routeTimeline": "Stations de l'itinéraire",
+  "startOfRoute": "Départ de l'itinéraire",
+  "endOfRoute": "Fin de l'itinéraire"
 }

@@ -61,12 +61,13 @@ class ManasikProvider extends ChangeNotifier {
   }
 
   /// Automatically detects the current Hajj day (8–13) from the Gregorian date.
-  /// Uses known Hajj 2025 dates as the reference. Outside of Hajj season defaults to 8.
+  /// Uses known Hajj 2026 dates as the reference. Outside of Hajj season defaults to 8.
   int _autoDetectDay() {
     final now = DateTime.now();
-    // Hajj 2025: 8 Dhul-Hijjah = June 4 2025
-    final hajjStart = DateTime(2025, 6, 4); // Day 8
-    final diff = now.difference(hajjStart).inDays;
+    final today = DateTime(now.year, now.month, now.day);
+    // Hajj 2026: 8 Dhul-Hijjah = May 25, 2026
+    final hajjStart = DateTime(2026, 5, 25); // Day 8
+    final diff = today.difference(hajjStart).inDays;
     if (diff < 0 || diff > 5) return 8; // outside season → default Day 8
     return 8 + diff; // Day 8, 9, 10, 11, 12, or 13
   }

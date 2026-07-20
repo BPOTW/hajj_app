@@ -401,6 +401,54 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Tashriq Day 3'**
   String get day13Name;
+
+  /// No description provided for @directions.
+  ///
+  /// In en, this message translates to:
+  /// **'Directions'**
+  String get directions;
+
+  /// No description provided for @nextStation.
+  ///
+  /// In en, this message translates to:
+  /// **'Next Station'**
+  String get nextStation;
+
+  /// No description provided for @lastStation.
+  ///
+  /// In en, this message translates to:
+  /// **'Last Station (Terminus)'**
+  String get lastStation;
+
+  /// No description provided for @routeOverview.
+  ///
+  /// In en, this message translates to:
+  /// **'Route Overview'**
+  String get routeOverview;
+
+  /// No description provided for @previousStation.
+  ///
+  /// In en, this message translates to:
+  /// **'Previous Station'**
+  String get previousStation;
+
+  /// No description provided for @routeTimeline.
+  ///
+  /// In en, this message translates to:
+  /// **'Route Stations'**
+  String get routeTimeline;
+
+  /// No description provided for @startOfRoute.
+  ///
+  /// In en, this message translates to:
+  /// **'Start of Route (Origin)'**
+  String get startOfRoute;
+
+  /// No description provided for @endOfRoute.
+  ///
+  /// In en, this message translates to:
+  /// **'End of Route (Terminus)'**
+  String get endOfRoute;
 }
 
 class _AppLocalizationsDelegate

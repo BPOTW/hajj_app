@@ -10,6 +10,8 @@ import 'package:hajj_app/features/map/data/hajj_sites.dart';
 import 'package:hajj_app/features/transport/data/bus_data.dart';
 import 'package:hajj_app/features/transport/services/directions_service.dart';
 import 'package:hajj_app/l10n/app_localizations.dart';
+import 'package:url_launcher/url_launcher.dart';
+import 'package:hajj_app/features/transport/presentation/pages/route_stations_page.dart';
 
 class SiteTransportPage extends StatefulWidget {
   final HajjSite site;
@@ -333,6 +335,20 @@ class _SiteTransportPageState extends State<SiteTransportPage> {
                         widget.site.position.longitude,
                       );
 
+                      // Find next station in the route sequence
+                      BusStop? nextStop;
+                      final currentIndex = _routeData?.stops.indexWhere((s) => s.id == widget.site.id) ?? -1;
+                      if (currentIndex != -1 && _routeData != null && currentIndex + 1 < _routeData!.stops.length) {
+                        nextStop = _routeData!.stops[currentIndex + 1];
+                      }
+
+                      final distToNext = nextStop != null
+                          ? locProvider.distanceTo(
+                              nextStop.position.latitude,
+                              nextStop.position.longitude,
+                            )
+                          : null;
+
                       return Column(
                         crossAxisAlignment: CrossAxisAlignment.start,
                         children: [
@@ -415,6 +431,48 @@ class _SiteTransportPageState extends State<SiteTransportPage> {
                                                 ],
                                               ),
                                             ),
+                                            const SizedBox(width: 8),
+                                            TextButton.icon(
+                                              style: TextButton.styleFrom(
+                                                backgroundColor: AppColors.primary.withValues(alpha: 0.08),
+                                                foregroundColor: AppColors.primary,
+                                                padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 8),
+                                                shape: RoundedRectangleBorder(
+                                                  borderRadius: BorderRadius.circular(20),
+                                                  side: BorderSide(
+                                                    color: AppColors.primary.withValues(alpha: 0.15),
+                                                  ),
+                                                ),
+                                              ),
+                                              icon: const Icon(
+                                                Icons.directions_rounded,
+                                                size: 16,
+                                              ),
+                                              label: Text(
+                                                AppLocalizations.of(context)!.directions,
+                                                style: const TextStyle(
+                                                  fontSize: 12,
+                                                  fontWeight: FontWeight.bold,
+                                                ),
+                                              ),
+                                              onPressed: () async {
+                                                final url = Uri.parse(
+                                                  'https://www.google.com/maps/dir/?api=1&destination=${widget.site.position.latitude},${widget.site.position.longitude}',
+                                                );
+                                                if (await canLaunchUrl(url)) {
+                                                  await launchUrl(url, mode: LaunchMode.externalApplication);
+                                                } else {
+                                                  if (context.mounted) {
+                                                    ScaffoldMessenger.of(context).showSnackBar(
+                                                      SnackBar(
+                                                        content: Text('Could not open maps to ${widget.site.name}'),
+                                                        backgroundColor: Colors.redAccent,
+                                                      ),
+                                                    );
+                                                  }
+                                                }
+                                              },
+                                            ),
                                           ],
                                         ),
                                       ),
@@ -426,9 +484,11 @@ class _SiteTransportPageState extends State<SiteTransportPage> {
                           ),
                           const SizedBox(height: 24),
 
-                          // 2. Nearest Station Info
+                          // 2. Next Station
                           Text(
-                            AppLocalizations.of(context)!.nearestBoarding,
+                            nextStop != null
+                                ? AppLocalizations.of(context)!.nextStation
+                                : AppLocalizations.of(context)!.lastStation,
                             style: Theme.of(context).textTheme.titleMedium
                                 ?.copyWith(fontWeight: FontWeight.bold),
                           ),
@@ -445,83 +505,197 @@ class _SiteTransportPageState extends State<SiteTransportPage> {
                                 ),
                               ],
                               border: Border.all(
-                                color: Colors.orange.withValues(alpha: 0.15),
+                                color: (nextStop != null ? AppColors.tertiary : AppColors.secondary).withValues(alpha: 0.15),
                               ),
                             ),
                             child: ClipRRect(
                               borderRadius: BorderRadius.circular(20),
-                              child: IntrinsicHeight(
-                                child: Row(
-                                  children: [
-                                    Container(
-                                      width: 6,
-                                      color: Colors.orange,
-                                    ),
-                                    const SizedBox(width: 12),
-                                    Expanded(
-                                      child: Padding(
-                                        padding: const EdgeInsets.symmetric(vertical: 16, horizontal: 8),
-                                        child: Row(
-                                          children: [
-                                            Container(
-                                              padding: const EdgeInsets.all(10),
-                                              decoration: BoxDecoration(
-                                                color: Colors.orange.withValues(alpha: 0.1),
-                                                shape: BoxShape.circle,
-                                              ),
-                                              child: const Icon(
-                                                Icons.directions_walk_rounded,
-                                                color: Colors.orange,
-                                                size: 24,
-                                              ),
-                                            ),
-                                            const SizedBox(width: 16),
-                                            Expanded(
-                                              child: Column(
-                                                crossAxisAlignment:
-                                                    CrossAxisAlignment.start,
-                                                children: [
-                                                  Text(
-                                                    _nearestStation!.name,
-                                                    style: const TextStyle(
-                                                      fontWeight: FontWeight.bold,
-                                                      fontSize: 16,
-                                                      color: AppColors.textPrimary,
-                                                    ),
-                                                  ),
-                                                  const SizedBox(height: 2),
-                                                  Text(
-                                                    AppLocalizations.of(context)!.walkAway(
-                                                      distToNearest != null
-                                                          ? '${distToNearest.toStringAsFixed(1)} km'
-                                                          : 'Calculating...',
-                                                    ),
-                                                    style: const TextStyle(
-                                                      color: AppColors.textSecondary,
-                                                      fontSize: 12,
-                                                      fontWeight: FontWeight.w500,
-                                                    ),
-                                                  ),
-                                                ],
-                                              ),
-                                            ),
-                                            IconButton(
-                                              icon: const Icon(
-                                                Icons.refresh_rounded,
-                                                color: AppColors.primary,
-                                              ),
-                                              onPressed: _loadTransportHub,
-                                              tooltip: 'Refresh Route',
-                                            ),
-                                          ],
+                              child: Material(
+                                color: Colors.transparent,
+                                child: InkWell(
+                                  onTap: () {
+                                    Navigator.push(
+                                      context,
+                                      MaterialPageRoute(
+                                        builder: (context) => RouteStationsPage(
+                                          route: _routeData!,
+                                          initialStopId: widget.site.id,
                                         ),
                                       ),
+                                    );
+                                  },
+                                  child: IntrinsicHeight(
+                                    child: Row(
+                                      children: [
+                                        Container(
+                                          width: 6,
+                                          color: nextStop != null ? AppColors.tertiary : AppColors.secondary,
+                                        ),
+                                        const SizedBox(width: 12),
+                                        Expanded(
+                                          child: Padding(
+                                            padding: const EdgeInsets.symmetric(vertical: 16, horizontal: 8),
+                                            child: Row(
+                                              children: [
+                                                Container(
+                                                  padding: const EdgeInsets.all(10),
+                                                  decoration: BoxDecoration(
+                                                    color: (nextStop != null ? AppColors.tertiary : AppColors.secondary).withValues(alpha: 0.1),
+                                                    shape: BoxShape.circle,
+                                                  ),
+                                                  child: Icon(
+                                                    nextStop != null
+                                                        ? Icons.arrow_forward_rounded
+                                                        : Icons.flag_circle_rounded,
+                                                    color: nextStop != null ? AppColors.tertiary : AppColors.secondary,
+                                                    size: 24,
+                                                  ),
+                                                ),
+                                                const SizedBox(width: 16),
+                                                Expanded(
+                                                  child: Column(
+                                                    crossAxisAlignment:
+                                                        CrossAxisAlignment.start,
+                                                    children: [
+                                                      Text(
+                                                        nextStop != null
+                                                            ? nextStop.name
+                                                            : AppLocalizations.of(context)!.lastStation,
+                                                        style: const TextStyle(
+                                                          fontWeight: FontWeight.bold,
+                                                          fontSize: 16,
+                                                          color: AppColors.textPrimary,
+                                                        ),
+                                                      ),
+                                                      const SizedBox(height: 2),
+                                                      Text(
+                                                        nextStop != null
+                                                            ? AppLocalizations.of(context)!.walkAway(
+                                                                distToNext != null
+                                                                    ? '${distToNext.toStringAsFixed(1)} km'
+                                                                    : 'Calculating...',
+                                                              )
+                                                            : 'This is the final stop on this route.',
+                                                        style: const TextStyle(
+                                                          color: AppColors.textSecondary,
+                                                          fontSize: 12,
+                                                          fontWeight: FontWeight.w500,
+                                                        ),
+                                                      ),
+                                                    ],
+                                                  ),
+                                                ),
+                                              ],
+                                            ),
+                                          ),
+                                        ),
+                                      ],
                                     ),
-                                  ],
+                                  ),
                                 ),
                               ),
                             ),
                           ),
+
+                          // 3. Nearest Boarding Point (Hidden for now as requested by user)
+                          if (false) ...[
+                            const SizedBox(height: 24),
+                            Text(
+                              AppLocalizations.of(context)!.nearestBoarding,
+                              style: Theme.of(context).textTheme.titleMedium
+                                  ?.copyWith(fontWeight: FontWeight.bold),
+                            ),
+                            const SizedBox(height: 12),
+                            Container(
+                              decoration: BoxDecoration(
+                                color: Colors.white,
+                                borderRadius: BorderRadius.circular(20),
+                                boxShadow: [
+                                  BoxShadow(
+                                    color: Colors.black.withValues(alpha: 0.04),
+                                    blurRadius: 10,
+                                    offset: const Offset(0, 4),
+                                  ),
+                                ],
+                                border: Border.all(
+                                  color: Colors.orange.withValues(alpha: 0.15),
+                                ),
+                              ),
+                              child: ClipRRect(
+                                borderRadius: BorderRadius.circular(20),
+                                child: IntrinsicHeight(
+                                  child: Row(
+                                    children: [
+                                      Container(
+                                        width: 6,
+                                        color: Colors.orange,
+                                      ),
+                                      const SizedBox(width: 12),
+                                      Expanded(
+                                        child: Padding(
+                                          padding: const EdgeInsets.symmetric(vertical: 16, horizontal: 8),
+                                          child: Row(
+                                            children: [
+                                              Container(
+                                                padding: const EdgeInsets.all(10),
+                                                decoration: BoxDecoration(
+                                                  color: Colors.orange.withValues(alpha: 0.1),
+                                                  shape: BoxShape.circle,
+                                                ),
+                                                child: const Icon(
+                                                  Icons.directions_walk_rounded,
+                                                  color: Colors.orange,
+                                                  size: 24,
+                                                ),
+                                              ),
+                                              const SizedBox(width: 16),
+                                              Expanded(
+                                                child: Column(
+                                                  crossAxisAlignment:
+                                                      CrossAxisAlignment.start,
+                                                  children: [
+                                                    Text(
+                                                      _nearestStation!.name,
+                                                      style: const TextStyle(
+                                                        fontWeight: FontWeight.bold,
+                                                        fontSize: 16,
+                                                        color: AppColors.textPrimary,
+                                                      ),
+                                                    ),
+                                                    const SizedBox(height: 2),
+                                                    Text(
+                                                      AppLocalizations.of(context)!.walkAway(
+                                                        distToNearest != null
+                                                            ? '${distToNearest.toStringAsFixed(1)} km'
+                                                            : 'Calculating...',
+                                                      ),
+                                                      style: const TextStyle(
+                                                        color: AppColors.textSecondary,
+                                                        fontSize: 12,
+                                                        fontWeight: FontWeight.w500,
+                                                      ),
+                                                    ),
+                                                  ],
+                                                ),
+                                              ),
+                                              IconButton(
+                                                icon: const Icon(
+                                                  Icons.refresh_rounded,
+                                                  color: AppColors.primary,
+                                                ),
+                                                onPressed: _loadTransportHub,
+                                                tooltip: 'Refresh Route',
+                                              ),
+                                            ],
+                                          ),
+                                        ),
+                                      ),
+                                    ],
+                                  ),
+                                ),
+                              ),
+                            ),
+                          ],
                         ],
                       );
                     },

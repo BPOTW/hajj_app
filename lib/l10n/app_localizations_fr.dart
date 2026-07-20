@@ -174,4 +174,28 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String get day13Name => 'Tashriq Jour 3';
+
+  @override
+  String get directions => 'Directions';
+
+  @override
+  String get nextStation => 'Prochaine station';
+
+  @override
+  String get lastStation => 'Dernière station (Terminus)';
+
+  @override
+  String get routeOverview => 'Aperçu de l\'itinéraire';
+
+  @override
+  String get previousStation => 'Station précédente';
+
+  @override
+  String get routeTimeline => 'Stations de l\'itinéraire';
+
+  @override
+  String get startOfRoute => 'Départ de l\'itinéraire';
+
+  @override
+  String get endOfRoute => 'Fin de l\'itinéraire';
 }

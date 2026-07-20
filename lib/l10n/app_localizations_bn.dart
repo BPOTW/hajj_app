@@ -172,4 +172,28 @@ class AppLocalizationsBn extends AppLocalizations {
 
   @override
   String get day13Name => 'তাশরিক ৩য় দিন';
+
+  @override
+  String get directions => 'দিকনির্দেশ';
+
+  @override
+  String get nextStation => 'পরবর্তী স্টেশন';
+
+  @override
+  String get lastStation => 'শেষ স্টেশন (টার্মিনাস)';
+
+  @override
+  String get routeOverview => 'রুট ওভারভিউ';
+
+  @override
+  String get previousStation => 'পূর্ববর্তী স্টেশন';
+
+  @override
+  String get routeTimeline => 'রুটের স্টেশনসমূহ';
+
+  @override
+  String get startOfRoute => 'রুটের শুরু';
+
+  @override
+  String get endOfRoute => 'রুটের শেষ';
 }

@@ -172,4 +172,28 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get day13Name => 'يوم التشريق الثالث';
+
+  @override
+  String get directions => 'الاتجاهات';
+
+  @override
+  String get nextStation => 'المحطة التالية';
+
+  @override
+  String get lastStation => 'المحطة الأخيرة (النهاية)';
+
+  @override
+  String get routeOverview => 'نظرة عامة على المسار';
+
+  @override
+  String get previousStation => 'المحطة السابقة';
+
+  @override
+  String get routeTimeline => 'محطات المسار';
+
+  @override
+  String get startOfRoute => 'بداية المسار (نقطة الانطلاق)';
+
+  @override
+  String get endOfRoute => 'نهاية المسار (المحطة الأخيرة)';
 }

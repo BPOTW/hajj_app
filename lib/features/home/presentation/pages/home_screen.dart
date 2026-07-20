@@ -93,24 +93,24 @@ class _HomeScreenState extends State<HomeScreen> {
         elevation: 0,
         backgroundColor: Colors.transparent,
         actions: [
-          Consumer<LocationProvider>(
-            builder: (context, lp, _) => IconButton(
-              icon: Icon(
-                lp.useMockLocation
-                    ? Icons.location_on
-                    : Icons.location_on_outlined,
-                color: lp.useMockLocation ? AppColors.secondary : Colors.white,
-              ),
-              onPressed: () {
-                if (lp.useMockLocation) {
-                  lp.disableMockLocation();
-                } else {
-                  lp.setMockLocation(21.4225, 39.8262); // Haram
-                }
-              },
-              tooltip: 'Toggle Makkah Simulation',
-            ),
-          ),
+          // Consumer<LocationProvider>(
+          //   builder: (context, lp, _) => IconButton(
+          //     icon: Icon(
+          //       lp.useMockLocation
+          //           ? Icons.location_on
+          //           : Icons.location_on_outlined,
+          //       color: lp.useMockLocation ? AppColors.secondary : Colors.white,
+          //     ),
+          //     onPressed: () {
+          //       if (lp.useMockLocation) {
+          //         lp.disableMockLocation();
+          //       } else {
+          //         lp.setMockLocation(21.4225, 39.8262); // Haram
+          //       }
+          //     },
+          //     tooltip: 'Toggle Makkah Simulation',
+          //   ),
+          // ),
         ],
       ),
       body: Stack(

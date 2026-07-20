@@ -172,4 +172,28 @@ class AppLocalizationsUr extends AppLocalizations {
 
   @override
   String get day13Name => 'ایام تشریق - دن 3';
+
+  @override
+  String get directions => 'راستہ دکھائیں';
+
+  @override
+  String get nextStation => 'اگلا اسٹیشن';
+
+  @override
+  String get lastStation => 'آخری اسٹیشن (ٹرمینل)';
+
+  @override
+  String get routeOverview => 'راستے کا جائزہ';
+
+  @override
+  String get previousStation => 'پچھلا اسٹیشن';
+
+  @override
+  String get routeTimeline => 'راستے کے اسٹیشنز';
+
+  @override
+  String get startOfRoute => 'راستے کا آغاز';
+
+  @override
+  String get endOfRoute => 'راستے کا اختتام';
 }

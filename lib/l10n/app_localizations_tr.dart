@@ -173,4 +173,28 @@ class AppLocalizationsTr extends AppLocalizations {
 
   @override
   String get day13Name => 'Teşrik 3. Gün';
+
+  @override
+  String get directions => 'Yol Tarifi';
+
+  @override
+  String get nextStation => 'Sonraki İstasyon';
+
+  @override
+  String get lastStation => 'Son İstasyon (Terminal)';
+
+  @override
+  String get routeOverview => 'Güzergah Genel Bakışı';
+
+  @override
+  String get previousStation => 'Önceki İstasyon';
+
+  @override
+  String get routeTimeline => 'Güzergah İstasyonları';
+
+  @override
+  String get startOfRoute => 'Güzergah Başlangıcı';
+
+  @override
+  String get endOfRoute => 'Güzergah Sonu';
 }

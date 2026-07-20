@@ -172,4 +172,28 @@ class AppLocalizationsId extends AppLocalizations {
 
   @override
   String get day13Name => 'Hari Tasyrik ke-3';
+
+  @override
+  String get directions => 'Petunjuk Arah';
+
+  @override
+  String get nextStation => 'Stasiun Berikutnya';
+
+  @override
+  String get lastStation => 'Stasiun Terakhir (Terminus)';
+
+  @override
+  String get routeOverview => 'Tinjauan Rute';
+
+  @override
+  String get previousStation => 'Stasiun Sebelumnya';
+
+  @override
+  String get routeTimeline => 'Stasiun Rute';
+
+  @override
+  String get startOfRoute => 'Awal Rute';
+
+  @override
+  String get endOfRoute => 'Akhir Rute';
 }

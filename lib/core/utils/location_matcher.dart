@@ -127,12 +127,17 @@ class LocationMatcher {
   static HajjSite? match(String phrase) {
     final input = phrase.toLowerCase().trim();
 
-    //Try exact keyword matching
+    final List<MapEntry<String, String>> flatKeywords = [];
     for (final entry in _keywords.entries) {
       for (final keyword in entry.value) {
-        if (input.contains(keyword)) {
-          return kHajjSites.firstWhere((s) => s.id == entry.key);
-        }
+        flatKeywords.add(MapEntry(keyword, entry.key));
+      }
+    }
+    flatKeywords.sort((a, b) => b.key.length.compareTo(a.key.length));
+
+    for (final flatEntry in flatKeywords) {
+      if (input.contains(flatEntry.key)) {
+        return kHajjSites.firstWhere((s) => s.id == flatEntry.value);
       }
     }
 

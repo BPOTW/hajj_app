@@ -103,5 +103,13 @@
   "day10Name": "Nahr Günü (Bayram)",
   "day11Name": "Teşrik 1. Gün",
   "day12Name": "Teşrik 2. Gün",
-  "day13Name": "Teşrik 3. Gün"
+  "day13Name": "Teşrik 3. Gün",
+  "directions": "Yol Tarifi",
+  "nextStation": "Sonraki İstasyon",
+  "lastStation": "Son İstasyon (Terminal)",
+  "routeOverview": "Güzergah Genel Bakışı",
+  "previousStation": "Önceki İstasyon",
+  "routeTimeline": "Güzergah İstasyonları",
+  "startOfRoute": "Güzergah Başlangıcı",
+  "endOfRoute": "Güzergah Sonu"
 }
